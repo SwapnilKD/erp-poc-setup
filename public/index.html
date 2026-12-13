@@ -60,6 +60,16 @@ html,body{max-width:100%; overflow-x:hidden}
 }
 .input:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-50)}
 textarea.input{resize:vertical; min-height:70px}
+/* dropdowns: hide the browser's native arrow (it ignores padding and hugs the edge)
+   and draw our own chevron at a fixed inset so every select lines up the same */
+select.input{
+  -webkit-appearance:none; -moz-appearance:none; appearance:none;
+  padding-right:36px; cursor:pointer; text-overflow:ellipsis; white-space:nowrap; overflow:hidden;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%2364748b' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat; background-position:right 12px center; background-size:12px 12px;
+}
+select.input:hover{border-color:#cbd5e1}
+select.input:focus{border-color:var(--brand)}
 .chip{
   display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px;
   font-size:11px; font-weight:650; letter-spacing:.01em; white-space:nowrap;
@@ -187,6 +197,7 @@ tbody tr:hover{background:#fafcff}
 .pct{font-size:11px; color:var(--muted); margin-top:4px; display:block}
 .filters{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
 .filters .input{height:34px; padding:6px 10px; width:auto; min-width:140px}
+.filters select.input{padding-right:34px; background-position:right 11px center}
 .empty{padding:44px 20px; text-align:center; color:var(--muted)}
 .empty .big{font-size:30px; margin-bottom:8px}
 
