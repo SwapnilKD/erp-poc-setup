@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Production & Sales Order Workflow Tracker</title>
+    <!-- Include SheetJS for Excel Parsing -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        :root {
+            --bg-color: #f4f6f9;
+            --card-bg: #ffffff;
+            --primary: #2563eb;
+            --success: #16a34a;
+            --warning: #ca8a04;
+            --border: #e5e7eb;
+            --text: #1f2937;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text);
+            margin: 0;
+            padding: 20px;
+        }
+
+        h1, h2, h3 { margin-top: 0; }
+
+        .container {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .header-panel {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .btn:hover { opacity: 0.9; }
+
+        input[type="file"] { display: none; }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 20px;
+        }
+
+        .order-list-card, .order-details-card {
+            background: var(--card-bg);
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        .order-item {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .order-item:hover, .order-item.active {
+            border-color: var(--primary);
+            background-color: #eff6ff;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 3px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            background: #e2e8f0;
+        }
+
+        /* Timeline Workflow Styling */
+        .timeline {
+            position: relative;
+            margin: 20px 0;
+            padding-left: 20px;
+            border-left: 2px solid var(--border);
+        }
+
+        .step-node {
+            position: relative;
+            margin-bottom: 25px;
+            padding-left: 15px;
+        }
+
+        .step-node::before {
+            content: '';
+            position: absolute;
+            left: -27px;
+            top: 0;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--border);
+            border: 2px solid white;
+        }
+
+        .step-node.completed::before { background: var(--success); }
+        .step-node.active::before { background: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3); }
+
+        .step-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .dept-tag {
+            font-size: 11px;
+            text-transform: uppercase;
+            padding: 2px 6px;
+            border-radius: 4px;
+            background: #f3f4f6;
+            color: #4b5563;
+            font-weight: bold;
+        }
+
+        .time-log {
+            font-size: 12px;
+            color: #6b7280;
+            margin-top: 4px;
+        }
+
+        .notification-toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #1e293b;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header-panel">
+        <div>
+            <h1>Order Tracker & Workflow Engine</h1>
+            <p style="margin:0; color:#6b7280;">Sequential tracking based on Process Chart mapping</p>
+        </div>
+        <div>
+            <button class="btn" onclick="document.getElementById('excelFile').click()">Import Excel Sheet</button>
+            <input type="file" id="excelFile" accept=".xlsx, .xls, .csv" onchange="handleFileSelect(event)">
+        </div>
+    </div>
+
+    <div class="dashboard-grid">
+        <!-- Sidebar Order Selection -->
+        <div class="order-list-card">
+            <h2>Active Orders</h2>
+            <div id="orderContainer">
+                <p style="color:#6b7280;">No orders loaded. Please import an Excel file or click below to load demo data.</p>
+                <button class="btn" style="background:#4b5563;" onclick="loadDemoData()">Load Sample Demo Order</button>
+            </div>
+        </div>
+
+        <!-- Main Tracking View -->
+        <div class="order-details-card" id="detailsCard" style="display:none;">
+            <div style="display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--border); padding-bottom: 15px;">
+                <div>
+                    <h2 id="dispSoNumber" style="margin:0;">SO-0000</h2>
+                    <span id="dispCustomer" style="color: #6b7280;">Client Name</span>
+                </div>
+                <div>
+                    <button class="btn" id="advanceBtn" onclick="advanceWorkflow()">Advance to Next Step &rarr;</button>
+                </div>
+            </div>
+
+            <!-- Workflow Summary Cards -->
+            <div style="display: flex; gap: 15px; margin: 20px 0;">
+                <div style="flex:1; background:#f8fafc; padding: 10px; border-radius: 6px;">
+                    <small>Product Code</small><br><strong id="dispProductCode">-</strong>
+                </div>
+                <div style="flex:1; background:#f8fafc; padding: 10px; border-radius: 6px;">
+                    <small>UOM / HSN</small><br><strong id="dispUomHsn">-</strong>
+                </div>
+                <div style="flex:1; background:#f8fafc; padding: 10px; border-radius: 6px;">
+                    <small>Current Department</small><br><strong id="dispDept" style="color:var(--primary);">-</strong>
+                </div>
+                <div style="flex:1; background:#f8fafc; padding: 10px; border-radius: 6px;">
+                    <small>Total Elapsed Time</small><br><strong id="dispTotalTime">0 hrs</strong>
+                </div>
+            </div>
+
+            <h3>Workflow Stage Tracker</h3>
+            <div class="timeline" id="timelineTree">
+                <!-- Node sequence generated programmatically -->
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="toast" class="notification-toast"></div>
+
+<script>
+// 16-Step Workflow Definition derived from original specifications
+const WORKFLOW_STEPS = [
+    { id: 1, phase: "Phase 1: Sales & Engineering", name: "Admin Order Entry", dept: "Sales / Admin" },
+    { id: 2, phase: "Phase 1: Sales & Engineering", name: "Product Code Generation", dept: "Design / Engineering" },
+    { id: 3, phase: "Phase 1: Sales & Engineering", name: "Technical Document Intake", dept: "Design / Engineering" },
+    { id: 4, phase: "Phase 1: Sales & Engineering", name: "Metadata Mapping (HSN/UOM)", dept: "Sales / Admin" },
+    { id: 5, phase: "Phase 1: Sales & Engineering", name: "System Log & Automated Mail", dept: "Sales / Admin" },
+    { id: 6, phase: "Phase 1: Sales & Engineering", name: "Engineering Validation (BOM/DXF)", dept: "Design / Engineering" },
+    { id: 7, phase: "Phase 2: Planning & Procurement", name: "PPC Evaluation (M/C & BOP)", dept: "PPC" },
+    { id: 8, phase: "Phase 2: Planning & Procurement", name: "Supply Procurement", dept: "Procurement" },
+    { id: 9, phase: "Phase 3: Shop Floor & Logistics", name: "Material Profiling & Cutting", dept: "Shop Floor" },
+    { id: 10, phase: "Phase 3: Shop Floor & Logistics", name: "Manufacturing Assembly & Welding", dept: "Shop Floor (Production)" },
+    { id: 11, phase: "Phase 3: Shop Floor & Logistics", name: "Quality Assurance & Inspection", dept: "Shop Floor (QA)" },
+    { id: 12, phase: "Phase 3: Shop Floor & Logistics", name: "Warehousing & Industrial Packing", dept: "Shop Floor (Stores)" },
+    { id: 13, phase: "Phase 3: Shop Floor & Logistics", name: "Delivery Readiness (RFD)", dept: "Dispatch" },
+    { id: 14, phase: "Fulfillment & Care", name: "Final Scheduling OK Loop", dept: "Planning" },
+    { id: 15, phase: "Fulfillment & Care", name: "Financial Ledger & Billing (Invoice Out)", dept: "Finance" },
+    { id: 16, phase: "Fulfillment & Care", name: "Post-Delivery Customer Management", dept: "Support / Customer Care" }
+];
+
+let ordersData = [];
+let activeOrderId = null;
+
+// Notification permission request
+if ("Notification" in window) {
+    Notification.requestPermission();
+}
+
+// Enable Excel File Parsing
+function handleFileSelect(event) {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+    
+    reader.onload = function(e) {
+        const data = new Uint8Array(e.target.result);
+        const workbook = XLSX.read(data, {type: 'array'});
+        const firstSheet = workbook.SheetNames[0];
+        const rawRows = XLSX.utils.sheet_to_json(workbook.Sheets[firstSheet]);
+        
+        initializeOrders(rawRows);
+    };
+    reader.readAsArrayBuffer(file);
+}
+
+function loadDemoData() {
+    const demo = [
+        { SO_Number: "SO-2026-9901", Customer: "Tata Motors", Product_Code: "PRD-FLAT-01", Standard_UOM: "NOS", HSN: "8466" },
+        { SO_Number: "SO-2026-9902", Customer: "Godrej Aerospace", Product_Code: "PRD-BRAKE-09", Standard_UOM: "SET", HSN: "8462" }
+    ];
+    initializeOrders(demo);
+}
+
+function initializeOrders(data) {
+    ordersData = data.map((item, idx) => ({
+        id: item.SO_Number || `SO-INDEX-${idx}`,
+        customer: item.Customer || "Unknown Client",
+        productCode: item.Product_Code || "GEN-ITEM",
+        uom: item.Standard_UOM || "NOS",
+        hsn: item.HSN || "N/A",
+        currentStep: 1,
+        // Track timestamps for each step
+        stepTimestamps: { 1: { start: new Date(), end: null } }
+    }));
+    
+    renderOrderList();
+    selectOrder(ordersData[0].id);
+}
+
+function renderOrderList() {
+    const container = document.getElementById('orderContainer');
+    container.innerHTML = '';
+    
+    ordersData.forEach(order => {
+        const currStepObj = WORKFLOW_STEPS.find(s => s.id === order.currentStep);
+        const card = document.createElement('div');
+        card.className = `order-item ${order.id === activeOrderId ? 'active' : ''}`;
+        card.onclick = () => selectOrder(order.id);
+        
+        card.innerHTML = `
+            <div style="display:flex; justify-content:space-between;">
+                <strong>${order.id}</strong>
+                <span class="badge">Step ${order.currentStep}/16</span>
+            </div>
+            <div style="font-size:13px; color:#4b5563; margin-top:5px;">${order.customer}</div>
+            <div style="font-size:11px; color:#2563eb; margin-top:5px;">Current: ${currStepObj.dept}</div>
+        `;
+        container.appendChild(card);
+    });
+}
+
+function selectOrder(soId) {
+    activeOrderId = soId;
+    renderOrderList();
+    
+    const order = ordersData.find(o => o.id === soId);
+    document.getElementById('detailsCard').style.display = 'block';
+    document.getElementById('dispSoNumber').innerText = order.id;
+    document.getElementById('dispCustomer').innerText = order.customer;
+    document.getElementById('dispProductCode').innerText = order.productCode;
+    document.getElementById('dispUomHsn').innerText = `${order.uom} / ${order.hsn}`;
+    
+    const currStepObj = WORKFLOW_STEPS.find(s => s.id === order.currentStep);
+    document.getElementById('dispDept').innerText = currStepObj.dept;
+    
+    // Disable advance button if finished
+    const advBtn = document.getElementById('advanceBtn');
+    if(order.currentStep >= 16) {
+        advBtn.disabled = true;
+        advBtn.innerText = "Order Lifecycle Complete";
+    } else {
+        advBtn.disabled = false;
+        advBtn.innerText = `Advance Step (${order.currentStep + 1}/16) \u2192`;
+    }
+    
+    renderTimeline(order);
+    calculateTotalTime(order);
+}
+
+function renderTimeline(order) {
+    const container = document.getElementById('timelineTree');
+    container.innerHTML = '';
+    
+    WORKFLOW_STEPS.forEach(step => {
+        const isCompleted = step.id < order.currentStep;
+        const isActive = step.id === order.currentStep;
+        
+        const node = document.createElement('div');
+        node.className = `step-node ${isCompleted ? 'completed' : ''} ${isActive ? 'active' : ''}`;
+        
+        // Time logging calculation
+        let timeString = "Pending execution";
+        const ts = order.stepTimestamps[step.id];
+        
+        if (ts && ts.start) {
+            if (ts.end) {
+                const duration = Math.round((ts.end - ts.start) / 1000); // seconds for demo
+                timeString = `Completed in ${duration}s (Started: ${ts.start.toLocaleTimeString()})`;
+            } else {
+                timeString = `In progress... Started at: ${ts.start.toLocaleTimeString()}`;
+            }
+        }
+
+        node.innerHTML = `
+            <div class="step-header">
+                <strong>Step ${step.id}: ${step.name}</strong>
+                <span class="dept-tag">${step.dept}</span>
+            </div>
+            <div class="time-log">${timeString}</div>
+        `;
+        container.appendChild(node);
+    });
+}
+
+function advanceWorkflow() {
+    const order = ordersData.find(o => o.id === activeOrderId);
+    if (!order || order.currentStep >= 16) return;
+    
+    const now = new Date();
+    
+    // Close current timestamp
+    if (order.stepTimestamps[order.currentStep]) {
+        order.stepTimestamps[order.currentStep].end = now;
+    }
+    
+    // Increment step
+    order.currentStep += 1;
+    
+    // Open new timestamp
+    order.stepTimestamps[order.currentStep] = { start: now, end: null };
+    
+    const nextStepObj = WORKFLOW_STEPS.find(s => s.id === order.currentStep);
+    
+    // Trigger Notifications
+    triggerNotification(order.id, nextStepObj.dept, nextStepObj.name);
+    
+    // Refresh View
+    selectOrder(order.id);
+}
+
+function calculateTotalTime(order) {
+    let totalSeconds = 0;
+    Object.keys(order.stepTimestamps).forEach(stepId => {
+        const ts = order.stepTimestamps[stepId];
+        if (ts.start) {
+            const endTime = ts.end || new Date();
+            totalSeconds += (endTime - ts.start) / 1000;
+        }
+    });
+    
+    const mins = Math.floor(totalSeconds / 60);
+    const secs = Math.floor(totalSeconds % 60);
+    document.getElementById('dispTotalTime').innerText = `${mins}m ${secs}s`;
+}
+
+function triggerNotification(soId, department, stepName) {
+    const message = `Order ${soId} moved to ${department} [Stage: ${stepName}]`;
+    
+    // In-App Toast
+    const toast = document.getElementById('toast');
+    toast.innerText = `🔔 Notification: ${message}`;
+    toast.style.display = 'block';
+    setTimeout(() => { toast.style.display = 'none'; }, 4000);
+    
+    // System Browser Notification
+    if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(`Workflow Alert: ${department}`, {
+            body: message,
+            icon: 'https://cdn-icons-png.flaticon.com/512/179/179386.png'
+        });
+    }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ProFlow ERP — Order to Dispatch Tracking</title>
+<meta name="theme-color" content="#1d4ed8">
+<meta name="description" content="ProFlow ERP — live tracking of every sales order from RFQ through design, procurement, fabrication, QA and dispatch to invoice.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjAiIHkxPSIwIiB4Mj0iMSIgeTI9IjEiPgo8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzYjgyZjYiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZDRlZDgiLz48L2xpbmVhckdyYWRpZW50PjwvZGVmcz4KPHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTUiIGZpbGw9InVybCgjZykiLz4KPHBhdGggZD0iTTIxIDQ1VjE5aDEzLjJjNS40IDAgOC44IDMuMSA4LjggOHMtMy40IDguMS04LjggOC4xSDI3VjQ1em02LTE1LjRoNi40YzIuMyAwIDMuNy0xLjIgMy43LTMuM3MtMS40LTMuMi0zLjctMy4ySDI3eiIgZmlsbD0iI2ZmZiIvPgo8cmVjdCB4PSIzMCIgeT0iMzguNSIgd2lkdGg9IjEzIiBoZWlnaHQ9IjQuNiIgcng9IjIuMyIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjYyIi8+Cjwvc3ZnPgo=">
+<link rel="icon" type="image/png" sizes="180x180" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<style>
+:root{
+  --brand:#1d4ed8; --brand-600:#2563eb; --brand-50:#eff6ff;
+  --ink:#0f172a; --ink-2:#334155; --muted:#64748b; --line:#e2e8f0; --line-2:#f1f5f9;
+  --bg:#f6f8fb; --card:#ffffff;
+  --ok:#16a34a; --ok-bg:#f0fdf4; --warn:#d97706; --warn-bg:#fffbeb;
+  --bad:#dc2626; --bad-bg:#fef2f2; --info:#0891b2;
+  --p1:#64748b; --p2:#3b82f6; --p3:#f59e0b; --p4:#22c55e;
+  --r:10px; --shadow:0 1px 2px rgba(15,23,42,.06), 0 4px 12px rgba(15,23,42,.05);
+  --sidebar:248px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Inter',-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  background:var(--bg); color:var(--ink); font-size:14px; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0; font-weight:650; letter-spacing:-.01em}
+button{font-family:inherit; font-size:inherit; cursor:pointer}
+input,select,textarea{font-family:inherit; font-size:inherit}
+a{color:var(--brand); text-decoration:none}
+.hide{display:none !important}
+/* no page-level horizontal scroll: wide content scrolls inside its own box */
+.shell,.main,.card,.card-b,.dash-grid>div,.detail-grid>div,.kpi{min-width:0}
+html,body{max-width:100%; overflow-x:hidden}
+
+/* ---------- Buttons / atoms ---------- */
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:7px;
+  background:var(--brand); color:#fff; border:1px solid var(--brand);
+  padding:9px 15px; border-radius:8px; font-weight:600; font-size:13px;
+  transition:filter .15s, transform .05s; white-space:nowrap;
+}
+.btn:hover{filter:brightness(1.08)} .btn:active{transform:translateY(1px)}
+.btn.ghost{background:#fff; color:var(--ink-2); border-color:var(--line)}
+.btn.ghost:hover{background:var(--line-2); filter:none}
+.btn.ok{background:var(--ok); border-color:var(--ok)}
+.btn.warn{background:var(--warn); border-color:var(--warn)}
+.btn.bad{background:var(--bad); border-color:var(--bad)}
+.btn.sm{padding:6px 11px; font-size:12px; border-radius:7px}
+.btn.block{width:100%}
+.btn:disabled{opacity:.45; cursor:not-allowed}
+.field{display:block; margin-bottom:14px}
+.field label{display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:6px}
+.input{
+  width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px;
+  background:#fff; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s;
+}
+.input:focus{border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-50)}
+textarea.input{resize:vertical; min-height:70px}
+.chip{
+  display:inline-flex; align-items:center; gap:5px; padding:3px 9px; border-radius:999px;
+  font-size:11px; font-weight:650; letter-spacing:.01em; white-space:nowrap;
+}
+.dot{width:7px; height:7px; border-radius:50%; background:currentColor; flex:none}
+.muted{color:var(--muted)}
+.mono{font-variant-numeric:tabular-nums; font-feature-settings:"tnum"}
+
+/* ---------- LOGIN ---------- */
+#loginView{
+  min-height:100vh; display:grid; grid-template-columns:1.05fr .95fr;
+}
+.login-hero{
+  background:linear-gradient(155deg,#0f172a 0%,#15264d 45%,#1d4ed8 130%);
+  color:#fff; padding:56px 54px; display:flex; flex-direction:column; justify-content:space-between;
+  position:relative; overflow:hidden;
+}
+.login-hero:after{
+  content:""; position:absolute; right:-140px; top:-120px; width:440px; height:440px;
+  border-radius:50%; background:radial-gradient(circle,rgba(96,165,250,.28),transparent 65%);
+}
+.logo{display:flex; align-items:center; gap:11px; font-weight:750; font-size:17px; letter-spacing:-.02em}
+.logo-mark{
+  width:34px; height:34px; border-radius:9px; background:linear-gradient(140deg,#3b82f6,#1d4ed8);
+  display:grid; place-items:center; color:#fff; font-size:15px; font-weight:800; flex:none;
+  box-shadow:0 4px 14px rgba(37,99,235,.45);
+}
+.hero-body{position:relative; z-index:1; max-width:460px}
+.hero-body h1{font-size:34px; line-height:1.18; margin-bottom:14px}
+.hero-body p{color:#cbd5e1; font-size:15px; margin:0 0 30px}
+.hero-flow{display:flex; flex-direction:column; gap:11px}
+.hero-step{display:flex; align-items:center; gap:12px; font-size:13px; color:#e2e8f0}
+.hero-step i{width:9px; height:9px; border-radius:50%; flex:none}
+.hero-foot{position:relative; z-index:1; font-size:12px; color:#94a3b8}
+
+.login-panel{display:flex; align-items:center; justify-content:center; padding:40px 32px; background:var(--card)}
+.login-box{width:100%; max-width:396px}
+.login-box h2{font-size:23px; margin-bottom:6px}
+.login-box .sub{color:var(--muted); margin:0 0 26px; font-size:13px}
+.err{
+  background:var(--bad-bg); color:var(--bad); border:1px solid #fecaca;
+  padding:9px 12px; border-radius:8px; font-size:12.5px; font-weight:600; margin-bottom:14px;
+}
+.cred-head{
+  display:flex; justify-content:space-between; align-items:center;
+  margin:26px 0 10px; font-size:12px; font-weight:700; color:var(--ink-2);
+  text-transform:uppercase; letter-spacing:.05em;
+}
+.cred-grid{display:grid; grid-template-columns:1fr; gap:7px}
+.cred{
+  text-align:left; background:#fff; border:1px solid var(--line); border-radius:8px;
+  padding:8px 10px; display:flex; flex-direction:column; gap:1px; outline:none;
+  transition:border-color .13s, background .13s, box-shadow .13s, transform .13s;
+}
+.cred:hover{border-color:var(--brand); background:var(--brand-50); transform:translateY(-1px)}
+.cred:focus-visible{border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-50)}
+.cred b{font-size:12px; font-weight:650; color:var(--ink)}
+.cred span{font-size:10.5px; color:var(--muted)}
+
+/* ---------- APP SHELL ---------- */
+#appView{min-height:100vh}
+.topbar{
+  position:sticky; top:0; z-index:40; height:58px; background:#fff; border-bottom:1px solid var(--line);
+  display:flex; align-items:center; gap:14px; padding:0 18px;
+}
+.topbar .logo{color:var(--ink); font-size:15px}
+.burger{display:none; background:none; border:1px solid var(--line); border-radius:8px; padding:7px 9px; line-height:1}
+.spacer{flex:1}
+.searchbox{position:relative; width:270px}
+.searchbox .input{padding-left:32px; height:36px}
+.searchbox:before{content:"⌕"; position:absolute; left:11px; top:6px; font-size:16px; color:var(--muted)}
+.userchip{display:flex; align-items:center; gap:10px; padding-left:14px; border-left:1px solid var(--line)}
+.avatar{
+  width:34px; height:34px; border-radius:50%; display:grid; place-items:center;
+  color:#fff; font-weight:700; font-size:12.5px; flex:none;
+}
+.userchip .meta{line-height:1.25}
+.userchip .meta b{display:block; font-size:12.5px}
+.userchip .meta span{font-size:11px; color:var(--muted)}
+
+.shell{display:grid; grid-template-columns:var(--sidebar) 1fr; align-items:start}
+.sidebar{
+  position:sticky; top:58px; height:calc(100vh - 58px); background:#fff; border-right:1px solid var(--line);
+  padding:16px 12px; overflow-y:auto; display:flex; flex-direction:column;
+}
+.nav-label{font-size:10.5px; font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.07em; padding:12px 10px 6px}
+.nav-item{
+  display:flex; align-items:center; gap:10px; width:100%; text-align:left;
+  padding:9px 11px; border-radius:8px; border:none; background:none;
+  color:var(--ink-2); font-size:13.5px; font-weight:550; margin-bottom:2px;
+}
+.nav-item:hover{background:var(--line-2)}
+.nav-item.on{background:var(--brand-50); color:var(--brand); font-weight:650}
+.nav-item .ico{width:18px; text-align:center; font-size:14px}
+.nav-item .count{
+  margin-left:auto; background:var(--bad); color:#fff; font-size:10.5px; font-weight:700;
+  padding:1px 7px; border-radius:999px;
+}
+.nav-item.on .count{background:var(--brand)}
+.sidebar-foot{margin-top:auto; padding:12px 10px 4px; border-top:1px solid var(--line-2); font-size:11px; color:var(--muted)}
+.main{padding:22px 24px 60px; min-width:0}
+.page-head{display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px; flex-wrap:wrap}
+.page-head h2{font-size:21px}
+.page-head p{margin:3px 0 0; color:var(--muted); font-size:13px}
+
+/* ---------- CARDS / KPI ---------- */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r); box-shadow:var(--shadow)}
+.card-h{padding:14px 18px; border-bottom:1px solid var(--line-2); display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap}
+.card-h h3{font-size:14.5px}
+.card-h .sub{font-size:12px; color:var(--muted); margin:2px 0 0}
+.card-b{padding:18px}
+.kpis{display:grid; grid-template-columns:repeat(auto-fit,minmax(172px,1fr)); gap:14px; margin-bottom:20px}
+.kpi{background:var(--card); border:1px solid var(--line); border-radius:var(--r); padding:15px 16px; box-shadow:var(--shadow); position:relative; overflow:hidden}
+.kpi:before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent,var(--brand))}
+.kpi .lbl{font-size:11.5px; color:var(--muted); font-weight:600; text-transform:uppercase; letter-spacing:.04em}
+.kpi .val{font-size:26px; font-weight:700; letter-spacing:-.02em; margin-top:5px; line-height:1}
+.kpi .sub{font-size:11.5px; color:var(--muted); margin-top:5px}
+
+/* ---------- TABLE ---------- */
+.table-wrap{overflow-x:auto}
+table{width:100%; border-collapse:collapse; font-size:13px}
+th{
+  text-align:left; padding:10px 14px; font-size:11px; font-weight:700; color:var(--muted);
+  text-transform:uppercase; letter-spacing:.05em; background:#fbfcfe; border-bottom:1px solid var(--line);
+  white-space:nowrap;
+}
+td{padding:12px 14px; border-bottom:1px solid var(--line-2); vertical-align:middle}
+tbody tr{cursor:pointer; transition:background .12s}
+tbody tr:hover{background:#fafcff}
+.so-cell b{display:block; font-size:13px}
+.so-cell span{font-size:11.5px; color:var(--muted)}
+.bar{height:6px; background:var(--line-2); border-radius:99px; overflow:hidden; min-width:96px}
+.bar i{display:block; height:100%; border-radius:99px; transition:width .4s}
+.pct{font-size:11px; color:var(--muted); margin-top:4px; display:block}
+.filters{display:flex; gap:8px; flex-wrap:wrap; align-items:center}
+.filters .input{height:34px; padding:6px 10px; width:auto; min-width:140px}
+.empty{padding:44px 20px; text-align:center; color:var(--muted)}
+.empty .big{font-size:30px; margin-bottom:8px}
+
+/* ---------- STAGE TRACKER (detail) ---------- */
+.detail-grid{display:grid; grid-template-columns:1fr 344px; gap:18px; align-items:start}
+.od-head{display:flex; justify-content:space-between; gap:18px; flex-wrap:wrap; align-items:flex-start}
+.od-facts{display:grid; grid-template-columns:repeat(auto-fit,minmax(126px,1fr)); gap:14px 18px; margin-top:16px}
+.fact .k{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.05em; font-weight:650}
+.fact .v{font-size:13.5px; font-weight:600; margin-top:3px}
+.phasebar{display:grid; grid-template-columns:repeat(4,1fr); gap:8px; margin:20px 0 4px}
+.phase{padding:9px 11px; border-radius:8px; background:var(--line-2); border:1px solid var(--line)}
+.phase .pn{font-size:11px; font-weight:700; color:var(--ink-2)}
+.phase .ps{font-size:10.5px; color:var(--muted); margin-top:2px}
+.phase .pbar{height:4px; border-radius:99px; background:#e2e8f0; margin-top:7px; overflow:hidden}
+.phase .pbar i{display:block; height:100%}
+
+.timeline{position:relative; padding-left:6px}
+.tl{display:flex; gap:13px; padding:11px 0; position:relative}
+.tl:not(:last-child):before{content:""; position:absolute; left:12px; top:32px; bottom:-11px; width:2px; background:var(--line)}
+.tl.done:not(:last-child):before{background:#bbf7d0}
+.tl-node{
+  width:25px; height:25px; border-radius:50%; flex:none; display:grid; place-items:center;
+  font-size:11px; font-weight:700; border:2px solid var(--line); background:#fff; color:var(--muted); z-index:1;
+}
+.tl.done .tl-node{background:var(--ok); border-color:var(--ok); color:#fff}
+.tl.cur .tl-node{background:#fff; border-color:var(--brand); color:var(--brand); box-shadow:0 0 0 4px var(--brand-50)}
+.tl.hold .tl-node{background:var(--warn); border-color:var(--warn); color:#fff}
+.tl.rej .tl-node{background:var(--bad); border-color:var(--bad); color:#fff}
+.tl-body{flex:1; min-width:0; padding-bottom:2px}
+.tl-t{display:flex; align-items:center; gap:8px; flex-wrap:wrap}
+.tl-t b{font-size:13.5px; font-weight:620}
+.tl.pend .tl-t b{color:var(--muted); font-weight:550}
+.tl-m{font-size:11.5px; color:var(--muted); margin-top:3px}
+.tl-note{
+  margin-top:7px; background:var(--line-2); border-left:3px solid var(--line); padding:7px 10px;
+  border-radius:0 7px 7px 0; font-size:12px; color:var(--ink-2);
+}
+.tl.cur .tl-note{background:var(--brand-50); border-left-color:var(--brand)}
+.tl.rej .tl-note{background:var(--bad-bg); border-left-color:var(--bad); color:#991b1b}
+
+/* ---------- ACTION PANEL ---------- */
+.act-now{border:1px solid var(--brand); background:var(--brand-50); border-radius:9px; padding:13px 14px; margin-bottom:14px}
+.act-now .k{font-size:10.5px; font-weight:700; color:var(--brand); text-transform:uppercase; letter-spacing:.05em}
+.act-now .v{font-size:15px; font-weight:680; margin-top:4px}
+.act-now .d{font-size:12px; color:var(--ink-2); margin-top:4px}
+.locked{background:var(--line-2); border:1px dashed var(--line); border-radius:9px; padding:16px; text-align:center; color:var(--muted); font-size:12.5px}
+.btn-row{display:flex; flex-direction:column; gap:8px}
+
+/* ---------- LIVE FLOW BOARD ---------- */
+.lane{display:grid; grid-template-columns:52px 1fr; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; margin-bottom:14px; background:#fff; box-shadow:var(--shadow)}
+.lane-label{
+  writing-mode:vertical-rl; transform:rotate(180deg); display:grid; place-items:center;
+  color:#fff; font-size:11.5px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; padding:12px 0;
+}
+.lane-body{padding:14px; display:flex; gap:9px; overflow-x:auto; scrollbar-width:thin}
+.node{
+  min-width:141px; flex:none; border:1px solid var(--line); border-radius:9px; padding:10px 11px;
+  background:#fcfdff; position:relative; transition:all .15s; cursor:pointer;
+}
+.node:hover{border-color:var(--brand); transform:translateY(-2px); box-shadow:0 6px 16px rgba(15,23,42,.09)}
+.node.active{border-color:var(--nc); background:#fff; box-shadow:0 0 0 3px color-mix(in srgb,var(--nc) 15%,transparent)}
+.node .nn{font-size:10px; font-weight:700; color:var(--muted)}
+.node .nt{font-size:12.5px; font-weight:640; margin-top:3px; line-height:1.3}
+.node .nd{font-size:10.5px; color:var(--muted); margin-top:5px}
+.node .badge-n{
+  position:absolute; top:-8px; right:-8px; min-width:23px; height:23px; padding:0 6px; border-radius:999px;
+  display:grid; place-items:center; color:#fff; font-size:11.5px; font-weight:750; background:var(--nc);
+  box-shadow:0 2px 7px rgba(15,23,42,.2);
+}
+.node .badge-n.pulse{animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 2px 7px rgba(15,23,42,.2)}50%{box-shadow:0 0 0 7px rgba(37,99,235,.13)}}
+.legend{display:flex; gap:16px; flex-wrap:wrap; font-size:12px; color:var(--ink-2); margin-bottom:16px}
+.legend i{width:10px; height:10px; border-radius:3px; display:inline-block; margin-right:6px}
+
+/* ---------- LOG ---------- */
+.log{display:flex; gap:12px; padding:11px 0; border-bottom:1px solid var(--line-2)}
+.log:last-child{border-bottom:none}
+.log .av{width:30px; height:30px; border-radius:50%; display:grid; place-items:center; color:#fff; font-size:11px; font-weight:700; flex:none}
+.log .lb{flex:1; min-width:0}
+.log .lb b{font-size:13px}
+.log .lt{font-size:11.5px; color:var(--muted); white-space:nowrap}
+
+/* ---------- MODAL / TOAST ---------- */
+.overlay{position:fixed; inset:0; background:rgba(15,23,42,.5); z-index:80; display:grid; place-items:center; padding:18px; backdrop-filter:blur(2px)}
+.modal{background:#fff; border-radius:13px; width:100%; max-width:430px; padding:22px; box-shadow:0 24px 60px rgba(15,23,42,.3)}
+.modal h3{font-size:16.5px; margin-bottom:6px}
+.modal .sub{color:var(--muted); font-size:12.5px; margin:0 0 16px}
+.toast{
+  position:fixed; right:18px; bottom:18px; z-index:99; background:var(--ink); color:#fff;
+  padding:12px 17px; border-radius:9px; font-size:13px; font-weight:550; box-shadow:0 12px 30px rgba(15,23,42,.3);
+  transform:translateY(90px); opacity:0; transition:all .28s; max-width:330px;
+}
+.toast.show{transform:translateY(0); opacity:1}
+.toast.ok{background:#166534} .toast.bad{background:#991b1b}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:1180px){ .detail-grid{grid-template-columns:1fr} }
+@media(max-width:960px){
+  #loginView{grid-template-columns:1fr}
+  .login-hero{display:none}
+  .login-panel{padding:34px 22px; background:var(--bg)}
+  .login-box{background:#fff; padding:26px 22px; border-radius:13px; box-shadow:var(--shadow); border:1px solid var(--line)}
+  .login-box .m-logo{display:flex !important; margin-bottom:20px}
+}
+@media(max-width:880px){
+  .shell{grid-template-columns:1fr}
+  .sidebar{
+    position:fixed; left:0; top:58px; width:256px; z-index:60; transform:translateX(-104%);
+    transition:transform .24s; box-shadow:0 12px 40px rgba(15,23,42,.16);
+  }
+  .sidebar.open{transform:none}
+  .burger{display:block}
+  .main{padding:16px 14px 70px}
+  .searchbox{display:none}
+  .userchip .meta{display:none}
+  .phasebar{grid-template-columns:repeat(2,1fr)}
+  .scrim{position:fixed; inset:58px 0 0; background:rgba(15,23,42,.42); z-index:50}
+}
+@media(max-width:620px){
+  .cred-grid{grid-template-columns:1fr}
+  .page-head h2{font-size:18px}
+  .kpi .val{font-size:22px}
+  th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6){display:none}
+  .lane-body{padding:11px}
+  .node{min-width:136px}
+}
+</style>
+</head>
+<body>
+
+<!-- ============================ LOGIN ============================ -->
+<div id="loginView">
+  <div class="login-hero">
+    <div class="logo"><span class="logo-mark">PF</span> ProFlow ERP</div>
+    <div class="hero-body">
+      <h1>From Enquiry to Dispatch — one live thread.</h1>
+      <p>Every RFQ, drawing, purchase order, weld, inspection and invoice tracked on a single timeline. Each department sees exactly what is waiting on them.</p>
+      <div class="hero-flow">
+        <div class="hero-step"><i style="background:#94a3b8"></i> RFQ &rarr; Review &rarr; Quotation &rarr; Sales Order</div>
+        <div class="hero-step"><i style="background:#60a5fa"></i> Product Code &rarr; BOM &rarr; DXF / Drawing &rarr; Sourcing</div>
+        <div class="hero-step"><i style="background:#fbbf24"></i> Planning &rarr; Cutting &rarr; Fabrication &rarr; QA</div>
+        <div class="hero-step"><i style="background:#4ade80"></i> Packing &rarr; RFD &rarr; Stuffing &rarr; Invoice</div>
+      </div>
+    </div>
+    <div class="hero-foot">Proof of Concept build &middot; demo data resets on request</div>
+  </div>
+
+  <div class="login-panel">
+    <div class="login-box">
+      <div class="logo m-logo" style="display:none"><span class="logo-mark">PF</span> ProFlow ERP</div>
+      <h2>Sign in to your workspace</h2>
+      <p class="sub">Use your department account. Access and available actions change with your role.</p>
+      <div id="loginErr" class="err hide"></div>
+      <form id="loginForm" autocomplete="off">
+        <label class="field"><span>User ID</span>
+          <input class="input" id="luser" placeholder="e.g. admin" autocapitalize="none" spellcheck="false">
+        </label>
+        <label class="field"><span>Password</span>
+          <input class="input" id="lpass" type="password" placeholder="••••••••">
+        </label>
+        <button class="btn block" type="submit" style="height:42px">Sign in</button>
+      </form>
+      <div class="cred-head"><span>Demo account</span><span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">tap to fill</span></div>
+      <div class="cred-grid" id="credGrid"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================ APP ============================ -->
+<div id="appView" class="hide">
+  <header class="topbar">
+    <button class="burger" onclick="toggleNav()">☰</button>
+    <div class="logo"><span class="logo-mark">PF</span> ProFlow ERP</div>
+    <div class="spacer"></div>
+    <div class="searchbox"><input class="input" id="globalSearch" placeholder="Search SO no. / customer / product" oninput="onSearch(this.value)"></div>
+    <div class="userchip">
+      <div class="avatar" id="uAvatar"></div>
+      <div class="meta"><b id="uName"></b><span id="uRole"></span></div>
+      <button class="btn ghost sm" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <div class="shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="nav-label">Workspace</div>
+      <button class="nav-item" data-view="dashboard" onclick="go('dashboard')"><span class="ico">▣</span> Dashboard</button>
+      <button class="nav-item" data-view="queue" onclick="go('queue')"><span class="ico">▤</span> My Work Queue <span class="count" id="queueCount">0</span></button>
+      <button class="nav-item" data-view="orders" onclick="go('orders')"><span class="ico">☰</span> All Orders</button>
+      <div class="nav-label">Monitoring</div>
+      <button class="nav-item" data-view="flow" onclick="go('flow')"><span class="ico">⇄</span> Live Process Flow</button>
+      <button class="nav-item" data-view="depts" onclick="go('depts')"><span class="ico">◫</span> Department Load</button>
+      <button class="nav-item" data-view="log" onclick="go('log')"><span class="ico">≡</span> Activity Log</button>
+      <div class="nav-label">Admin</div>
+      <button class="nav-item" data-view="users" onclick="go('users')"><span class="ico">◉</span> Users &amp; Roles</button>
+      <button class="nav-item" onclick="resetDemo()"><span class="ico">↺</span> Reset Demo Data</button>
+      <div class="sidebar-foot">Signed in as <b id="footUser"></b><br>Department: <span id="footDept"></span></div>
+    </aside>
+
+    <main class="main" id="main"></main>
+  </div>
+</div>
+
+<div id="modalHost"></div>
+<div id="toast" class="toast"></div>
+
+<script>
+/* =========================================================================
+   ProFlow ERP — POC.  Single file, no backend. State lives in localStorage
+   so an update made by one department is visible when another logs in.
+   ========================================================================= */
+
+const DB_KEY = 'proflow_db_v1', SESS_KEY = 'proflow_session_v1';
+const DAY = 86400000;
+
+/* ---------- Departments ---------- */
+const DEPTS = {
+  sales:      {name:'Sales & Admin',        color:'#475569'},
+  design:     {name:'Design / Engineering', color:'#2563eb'},
+  purchase:   {name:'Purchase / Sourcing',  color:'#4f46e5'},
+  ppc:        {name:'PPC / Planning',       color:'#7c3aed'},
+  quality:    {name:'Quality Assurance',    color:'#dc2626'},
+  store:      {name:'Stores & Packing',     color:'#0891b2'},
+  production: {name:'Production / Shop Floor', color:'#d97706'},
+  dispatch:   {name:'Dispatch & Logistics', color:'#16a34a'},
+  finance:    {name:'Finance & Accounts',   color:'#0d9488'},
+  all:        {name:'Management (All)',     color:'#0f172a'}
+};
+
+/* ---------- Phases (the 4 swimlanes of the process flow chart) ---------- */
+const PHASES = [
+  {id:1, name:'Request for Quotation',   short:'RFQ / Quotation',   color:'#64748b'},
+  {id:2, name:'Design / Sourcing',       short:'Design / Sourcing', color:'#3b82f6'},
+  {id:3, name:'Processing / QA / Mfg.',  short:'Manufacturing',     color:'#f59e0b'},
+  {id:4, name:'Dispatch / Accounts',     short:'Dispatch / Finance',color:'#22c55e'}
+];
+
+/* ---------- The 24 tracked stages, straight off the flow chart ---------- */
+const STAGES = [
+  {id:1,  name:'RFQ Received',                dept:'sales',      phase:1, sla:1, hint:'Enquiry logged from customer, RFQ number generated.'},
+  {id:2,  name:'RFQ Technical Review',        dept:'design',     phase:1, sla:2, hint:'Cross-function team evaluates feasibility of the enquiry.'},
+  {id:3,  name:'Material Rate Check',         dept:'purchase',   phase:1, sla:2, hint:'Raw material & BOP rates confirmed with suppliers.'},
+  {id:4,  name:'Internal Quotation Prepared', dept:'sales',      phase:1, sla:1, hint:'Costing sheet + margin approved internally.'},
+  {id:5,  name:'Quote Submitted to Customer', dept:'sales',      phase:1, sla:3, hint:'Awaiting customer acceptance of the quotation.'},
+  {id:6,  name:'Sales Order Confirmed',       dept:'sales',      phase:1, sla:1, hint:'SO No., SO Date & SO Type logged; confirmation mail sent.'},
+
+  {id:7,  name:'Product Code & Metadata',     dept:'design',     phase:2, sla:1, hint:'Product code created; Part No., Description, UOM, HSN mapped.'},
+  {id:8,  name:'Bill of Material Preparation',dept:'design',     phase:2, sla:2, hint:'Structural BOM built from the part drawings.'},
+  {id:9,  name:'Drawing + DXF Creation',      dept:'design',     phase:2, sla:3, hint:'Clean DXF vectors and 3D models released.'},
+  {id:10, name:'BOM & Drawing Review',        dept:'design',     phase:2, sla:1, hint:'Inhouse vs outsource decision taken here.', reworkTo:9},
+  {id:11, name:'Production Planning (PPC)',   dept:'ppc',        phase:2, sla:2, hint:'RM requirement, M/C availability, BOP items, inward schedule.'},
+  {id:12, name:'Procurement / PO Release',    dept:'purchase',   phase:2, sla:4, hint:'Purchase orders released for RM, M/C support and BOP.'},
+
+  {id:13, name:'Inward Inspection',           dept:'quality',    phase:3, sla:1, hint:'Incoming material checked against PO and spec.', reworkTo:12},
+  {id:14, name:'Material Inward to Store',    dept:'store',      phase:3, sla:1, hint:'Accepted material GRN-ed and binned.'},
+  {id:15, name:'Nesting, Cutting & Bending',  dept:'production', phase:3, sla:3, hint:'Nesting program run; plasma / laser cutting and bending.'},
+  {id:16, name:'Fabrication & Welding',       dept:'production', phase:3, sla:5, hint:'Structural welding and assembly on the shop floor.'},
+  {id:17, name:'In-Process Inspection',       dept:'quality',    phase:3, sla:1, hint:'Dimensional check during fabrication.', reworkTo:16},
+  {id:18, name:'Final Finishing',             dept:'production', phase:3, sla:2, hint:'Grinding, surface prep, paint / coating.'},
+  {id:19, name:'Pre-Dispatch Inspection',     dept:'quality',    phase:3, sla:1, hint:'Final PDI sign-off before the order can be packed.', reworkTo:16},
+
+  {id:20, name:'Packing & Finished Goods',    dept:'store',      phase:4, sla:2, hint:'Packing as per customer requirement; FG stock updated.'},
+  {id:21, name:'Ready for Dispatch (RFD)',    dept:'dispatch',   phase:4, sla:1, hint:'Planning confirms OK status; goods queued for stuffing.'},
+  {id:22, name:'Stuffing, Sealing & Dispatch',dept:'dispatch',   phase:4, sla:2, hint:'Container stuffing, self sealing and gate-out.'},
+  {id:23, name:'Invoice & Packing List',      dept:'finance',    phase:4, sla:1, hint:'Commercial invoice + packing list issued to customer.'},
+  {id:24, name:'Delivered / Order Closed',    dept:'finance',    phase:4, sla:3, hint:'Delivery confirmed, complaints window monitored, order closed.'}
+];
+const LAST = STAGES.length;
+const stage = id => STAGES.find(s => s.id === id);
+
+/* ---------- Demo users ---------- */
+const USERS = [
+  {u:'admin',      p:'admin@123',      name:'R. Kulkarni',  title:'Plant Head',              dept:'all'},
+  {u:'sales',      p:'sales@123',      name:'P. Sharma',    title:'Sales Coordinator',       dept:'sales'},
+  {u:'design',     p:'design@123',     name:'A. Nair',      title:'Design Engineer',         dept:'design'},
+  {u:'purchase',   p:'purchase@123',   name:'S. Patil',     title:'Purchase Officer',        dept:'purchase'},
+  {u:'ppc',        p:'ppc@123',        name:'M. Joshi',     title:'PPC Executive',           dept:'ppc'},
+  {u:'quality',    p:'quality@123',    name:'V. Rane',      title:'QA Inspector',            dept:'quality'},
+  {u:'store',      p:'store@123',      name:'D. Yadav',     title:'Store Keeper',            dept:'store'},
+  {u:'production', p:'production@123', name:'K. Mhatre',    title:'Shop Floor Supervisor',   dept:'production'},
+  {u:'dispatch',   p:'dispatch@123',   name:'T. Gupta',     title:'Dispatch Incharge',       dept:'dispatch'},
+  {u:'finance',    p:'finance@123',    name:'N. Iyer',      title:'Accounts Manager',        dept:'finance'}
+];
+
+/* Only the admin account can sign in to this demo build. */
+const LOGIN_USERS = USERS.filter(u => u.u === 'admin');
+
+/* ---------- Helpers ---------- */
+const $  = s => document.querySelector(s);
+const esc = s => String(s==null?'':s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const inr = n => '₹' + Number(n).toLocaleString('en-IN');
+const initials = n => n.replace(/[^A-Za-z. ]/g,'').split(/[ .]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase();
+const fmtDate = t => new Date(t).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+const fmtDT   = t => new Date(t).toLocaleString('en-IN',{day:'2-digit',month:'short',hour:'2-digit',minute:'2-digit',hour12:true});
+const ago = t => { const d=Date.now()-t, h=d/3600000;
+  if(h<1) return Math.max(1,Math.round(d/60000))+' min ago';
+  if(h<24) return Math.round(h)+' hr ago';
+  return Math.round(h/24)+' day'+(Math.round(h/24)>1?'s':'')+' ago'; };
+const daysAt = o => Math.max(0,(Date.now()-o.stageSince)/DAY);
+const isLate = o => o.status!=='closed' && daysAt(o) > stage(o.currentStage).sla;
+const pct = o => Math.round(((o.currentStage-1)/LAST)*100);
+const phaseOf = o => stage(o.currentStage).phase;
+const phaseColor = id => (PHASES.find(p=>p.id===id)||{}).color;
+
+function toast(msg, kind){
+  const t = $('#toast'); t.className = 'toast show ' + (kind||''); t.textContent = msg;
+  clearTimeout(t._x); t._x = setTimeout(()=>t.className='toast',3000);
+}
+
+/* ---------- Seed data ---------- */
+function seed(){
+  const now = Date.now();
+  const defs = [
+    ['SO-2609-014','Tata Projects Ltd.','Conveyor Support Frame — 6m','CSF-6000-A','73089090',42, 1860000,'Export',   16,'High',  6],
+    ['SO-2609-013','Thermax Ltd.','Boiler Duct Module BD-4','BDM-4400','73090090',18, 2420000,'Domestic',19,'High',  9],
+    ['SO-2609-012','Godrej & Boyce','Skid Base Plate Assembly','SBP-220','73269099',120, 940000,'Domestic',22,'Medium',11],
+    ['SO-2609-011','L&T Heavy Engg.','Pressure Vessel Saddle Set','PVS-88','73269070',36, 1310000,'Export',  13,'High',  4],
+    ['SO-2609-010','Kirloskar Brothers','Pump House Platform','PHP-12','73084000',8,   680000,'Domestic',11,'Medium',6],
+    ['SO-2609-009','Forbes Marshall','Steam Header Bracket','SHB-31','73079990',260,  410000,'Domestic',5, 'Low',   3],
+    ['SO-2609-008','JSW Steel Ltd.','Walkway Grating Panels','WGP-900','73084000',310,1560000,'Domestic',24,'Medium',21],
+    ['SO-2609-007','Alfa Laval India','Heat Exchanger Stand','HES-70','73269099',24,  790000,'Export',  2, 'Low',   1],
+    ['SO-2609-006','Praj Industries','Fermenter Access Ladder','FAL-15','73084000',15, 520000,'Domestic',17,'High',  8]
+  ];
+  const orders = defs.map(d => {
+    const [so,cust,prod,part,hsn,qty,val,type,cur,pri,ageDays] = d;
+    const soDate = now - ageDays*DAY;
+    const o = {
+      id: so, so, customer:cust, product:prod, partNo:part, hsn, uom:'NOS', qty, value:val,
+      type, priority:pri, soDate, dueDate: soDate + (28+qty%9)*DAY,
+      currentStage: cur, status: cur>LAST ? 'closed' : 'active',
+      stageSince: now - Math.round((0.3 + (qty%5)*0.55) * DAY),
+      history: []
+    };
+    // build a believable trail: spread completions across the real elapsed
+    // window (SO date -> the moment the current stage started), weighted by SLA
+    if (cur<=LAST) o.stageSince = Math.min(o.stageSince, now-3600000);
+    const done = STAGES.slice(0, cur-1);
+    const span = Math.max(DAY, (cur<=LAST ? o.stageSince : now) - soDate);
+    const tot  = done.reduce((s,st)=>s+st.sla,0) || 1;
+    let acc = 0;
+    done.forEach(st => {
+      acc += st.sla;
+      o.history.push({stage:st.id, action:'complete', at: Math.round(soDate + span*(acc/tot)),
+        by:(USERS.find(u=>u.dept===st.dept)||USERS[0]).name, dept:st.dept, note:''});
+    });
+    return o;
+  });
+  // a couple of hand-set exceptions so the demo shows real life
+  const a = orders.find(o=>o.so==='SO-2609-012');
+  a.status='hold'; a.stageSince = now - 4.2*DAY;
+  a.history.push({stage:a.currentStage, action:'hold', at:now-4.2*DAY, by:'T. Gupta', dept:'dispatch',
+                  note:'Customer requested dispatch to be held till their site crane is available.'});
+  const b = orders.find(o=>o.so==='SO-2609-013');
+  b.stageSince = now - 3.6*DAY;
+  b.history.push({stage:17, action:'reject', at:now-5*DAY, by:'V. Rane', dept:'quality',
+                  note:'Weld porosity found on 3 of 18 modules — returned to fabrication for rework.'});
+
+  const log = [];
+  orders.forEach(o => o.history.forEach(h => log.push({...h, so:o.so})));
+  log.sort((x,y)=>y.at-x.at);
+  return {orders, log: log.slice(0,60)};
+}
+
+/* ---------- Persistence ---------- */
+let DB = null, ME = null, VIEW = 'dashboard', SEARCH = '', OPEN = null, FILTER = {dept:'', phase:'', status:''};
+function load(){ try{ DB = JSON.parse(localStorage.getItem(DB_KEY)); }catch(e){ DB=null; }
+  if(!DB || !DB.orders) { DB = seed(); save(); } }
+function save(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }catch(e){} }
+function resetDemo(){
+  if(!confirm('Reset all demo orders and activity back to their original state?')) return;
+  DB = seed(); save(); OPEN=null; render(); toast('Demo data restored','ok');
+}
+
+/* ---------- Auth ---------- */
+function renderCreds(){
+  $('#credGrid').innerHTML = LOGIN_USERS.map(u => `
+    <button type="button" class="cred" onclick="fillCred('${u.u}')">
+      <b>${esc(u.u)}</b><span>${esc(DEPTS[u.dept].name)}</span>
+    </button>`).join('');
+}
+function fillCred(id){
+  const u = LOGIN_USERS.find(x=>x.u===id);
+  $('#luser').value = u.u; $('#lpass').value = u.p; $('#loginErr').classList.add('hide');
+}
+function doLogin(e){
+  e.preventDefault();
+  const id = $('#luser').value.trim().toLowerCase(), pw = $('#lpass').value;
+  const u = LOGIN_USERS.find(x=>x.u===id && x.p===pw);
+  if(!u){
+    const err = $('#loginErr'); err.textContent = 'Invalid user ID or password. Tap the demo account below to auto-fill.';
+    err.classList.remove('hide'); return;
+  }
+  ME = u; sessionSet(u.u); enterApp();
+}
+function sessionSet(id){ try{ localStorage.setItem(SESS_KEY, id); }catch(e){} }
+function logout(){
+  try{ localStorage.removeItem(SESS_KEY); }catch(e){}
+  ME=null; OPEN=null; VIEW='dashboard';
+  $('#appView').classList.add('hide'); $('#loginView').classList.remove('hide');
+  $('#lpass').value=''; toast('Signed out');
+}
+function enterApp(){
+  $('#loginView').classList.add('hide'); $('#appView').classList.remove('hide');
+  $('#uName').textContent = ME.name; $('#uRole').textContent = ME.title;
+  $('#footUser').textContent = ME.name; $('#footDept').textContent = DEPTS[ME.dept].name;
+  const av = $('#uAvatar'); av.textContent = initials(ME.name); av.style.background = DEPTS[ME.dept].color;
+  $('[data-view="users"]').style.display = ME.dept==='all' ? '' : 'none';
+  VIEW = 'dashboard'; render();
+  toast('Welcome back, ' + ME.name.split(' ').pop(), 'ok');
+}
+
+/* ---------- Nav ---------- */
+function go(v){ VIEW=v; OPEN=null; closeNav(); window.scrollTo(0,0); render(); }
+function openOrder(id){ OPEN=id; VIEW='detail'; closeNav(); window.scrollTo(0,0); render(); }
+function toggleNav(){
+  const open = $('#sidebar').classList.toggle('open');
+  let sc = document.querySelector('.scrim');
+  if(open && !sc){ sc = document.createElement('div'); sc.className='scrim'; sc.onclick=closeNav;
+                   document.getElementById('appView').appendChild(sc); }
+  if(!open && sc) sc.remove();
+}
+function closeNav(){
+  $('#sidebar').classList.remove('open');
+  const sc = document.querySelector('.scrim'); if(sc) sc.remove();
+}
+function onSearch(v){ SEARCH=v.trim().toLowerCase(); if(VIEW!=='orders'){VIEW='orders'; OPEN=null;} render(); }
+
+/* ---------- Domain queries ---------- */
+const myDept = () => ME.dept;
+const canAct = o => ME.dept==='all' || (o.status!=='closed' && stage(o.currentStage).dept===ME.dept);
+const myQueue = () => DB.orders.filter(o => o.status!=='closed' &&
+  (ME.dept==='all' ? isLate(o)||o.status==='hold' : stage(o.currentStage).dept===ME.dept));
+const upcoming = () => DB.orders.filter(o => o.status!=='closed' && stage(o.currentStage).dept!==ME.dept &&
+  STAGES.slice(o.currentStage).some(s=>s.dept===ME.dept));
+
+/* =========================================================================
+   RENDER
+   ========================================================================= */
+function render(){
+  if(!ME) return;
+  document.querySelectorAll('.nav-item[data-view]').forEach(b =>
+    b.classList.toggle('on', b.dataset.view === (VIEW==='detail' ? 'orders' : VIEW)));
+  const q = myQueue().length;
+  const qc = $('#queueCount'); qc.textContent = q; qc.style.display = q ? '' : 'none';
+  const views = {dashboard:vDashboard, queue:vQueue, orders:vOrders, flow:vFlow,
+                 depts:vDepts, log:vLog, users:vUsers, detail:vDetail};
+  $('#main').innerHTML = (views[VIEW] || vDashboard)();
+}
+
+function statusChip(o){
+  if(o.status==='closed') return `<span class="chip" style="background:var(--ok-bg);color:var(--ok)"><i class="dot"></i>Closed</span>`;
+  if(o.status==='hold')   return `<span class="chip" style="background:var(--warn-bg);color:var(--warn)"><i class="dot"></i>On Hold</span>`;
+  if(isLate(o))           return `<span class="chip" style="background:var(--bad-bg);color:var(--bad)"><i class="dot"></i>Delayed</span>`;
+  return `<span class="chip" style="background:var(--brand-50);color:var(--brand)"><i class="dot"></i>In Progress</span>`;
+}
+function deptChip(d){
+  return `<span class="chip" style="background:${DEPTS[d].color}14;color:${DEPTS[d].color}">${esc(DEPTS[d].name)}</span>`;
+}
+
+/* ---------------- Order table (shared) ---------------- */
+function orderRows(list, compact){
+  if(!list.length) return `<div class="empty"><div class="big">◎</div>Nothing here right now.</div>`;
+  return `<div class="table-wrap"><table>
+    <thead><tr>
+      <th>Sales Order</th><th>Customer</th>${compact?'':'<th>Product</th>'}
+      <th>Current Stage</th><th>Owner</th><th>Progress</th><th>Status</th>${compact?'':'<th>Waiting</th>'}
+    </tr></thead><tbody>
+    ${list.map(o=>{ const st = stage(Math.min(o.currentStage,LAST)); return `
+      <tr onclick="openOrder('${o.id}')">
+        <td class="so-cell"><b>${esc(o.so)}</b><span>${esc(o.type)} &middot; ${esc(o.priority)} priority</span></td>
+        <td>${esc(o.customer)}${compact?`<br><span class="muted" style="font-size:11.5px">${esc(o.partNo)}</span>`:''}</td>
+        ${compact?'':`<td>${esc(o.product)}<br><span class="muted" style="font-size:11.5px">${esc(o.partNo)} &middot; ${o.qty} ${o.uom}</span></td>`}
+        <td><b style="font-size:12.5px">${o.status==='closed'?'Completed':esc(st.id+'. '+st.name)}</b></td>
+        <td>${deptChip(o.status==='closed'?'finance':st.dept)}</td>
+        <td style="min-width:120px">
+          <div class="bar"><i style="width:${o.status==='closed'?100:pct(o)}%;background:${phaseColor(st.phase)}"></i></div>
+          <span class="pct mono">${o.status==='closed'?100:pct(o)}% &middot; step ${Math.min(o.currentStage,LAST)}/${LAST}</span>
+        </td>
+        <td>${statusChip(o)}</td>
+        ${compact?'':`<td class="mono" style="font-size:12px;color:${isLate(o)?'var(--bad)':'var(--muted)'}">${o.status==='closed'?'—':daysAt(o).toFixed(1)+' d'}</td>`}
+      </tr>`;}).join('')}
+    </tbody></table></div>`;
+}
+
+/* ---------------- Dashboard ---------------- */
+function vDashboard(){
+  const os = DB.orders, active = os.filter(o=>o.status!=='closed');
+  const late = active.filter(isLate), hold = active.filter(o=>o.status==='hold');
+  const val = active.reduce((s,o)=>s+o.value,0);
+  const mine = myQueue();
+  const byPhase = PHASES.map(p => ({...p, n: active.filter(o=>phaseOf(o)===p.id).length}));
+  const kpi = (lbl,val,sub,c)=>`<div class="kpi" style="--accent:${c}"><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+
+  return `
+  <div class="page-head">
+    <div><h2>Operations Dashboard</h2><p>Live position of every sales order from enquiry through to dispatch and invoice.</p></div>
+    <div class="filters"><button class="btn ghost sm" onclick="go('flow')">⇄ Open live flow board</button></div>
+  </div>
+  <div class="kpis">
+    ${kpi('Open Orders', active.length, os.length+' total in system','#2563eb')}
+    ${kpi('Order Value (open)', inr(Math.round(val/100000))+' L', 'across '+active.length+' live orders','#0d9488')}
+    ${kpi('Delayed', late.length, late.length?'past stage SLA — needs push':'everything within SLA','#dc2626')}
+    ${kpi('On Hold', hold.length, 'blocked / customer hold','#d97706')}
+    ${kpi('Dispatched', os.filter(o=>o.currentStage>=22).length, 'at or past gate-out','#16a34a')}
+    ${kpi('Awaiting You', mine.length, DEPTS[ME.dept].name,'#7c3aed')}
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start" class="dash-grid">
+    <div style="display:grid;gap:18px;min-width:0">
+      <div class="card">
+        <div class="card-h"><div><h3>${ME.dept==='all'?'Orders needing attention':'Waiting on '+esc(DEPTS[ME.dept].name)}</h3>
+          <p class="sub">${ME.dept==='all'?'Delayed or held orders across all departments':'These orders cannot move until your department acts'}</p></div>
+          <button class="btn ghost sm" onclick="go('queue')">View queue</button></div>
+        ${orderRows(mine.slice(0,6), true)}
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h3>All live orders</h3><p class="sub">Sorted by delay risk</p></div>
+          <button class="btn ghost sm" onclick="go('orders')">See all ${os.length}</button></div>
+        ${orderRows([...active].sort((a,b)=>(isLate(b)-isLate(a))||daysAt(b)-daysAt(a)).slice(0,7), true)}
+      </div>
+    </div>
+
+    <div style="display:grid;gap:18px">
+      <div class="card"><div class="card-h"><h3>Load by process phase</h3></div><div class="card-b" style="display:grid;gap:13px">
+        ${byPhase.map(p=>`
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:600">
+              <span>${esc(p.short)}</span><span class="mono">${p.n}</span></div>
+            <div class="bar" style="margin-top:6px"><i style="width:${active.length?p.n/active.length*100:0}%;background:${p.color}"></i></div>
+          </div>`).join('')}
+      </div></div>
+
+      <div class="card"><div class="card-h"><div><h3>Recent activity</h3><p class="sub">Across all departments</p></div></div>
+        <div class="card-b" style="padding-top:4px">
+          ${DB.log.slice(0,7).map(l=>`
+            <div class="log">
+              <div class="av" style="background:${DEPTS[l.dept].color}">${initials(l.by)}</div>
+              <div class="lb"><b>${esc(l.by)}</b> <span class="muted">${actionWord(l.action)}</span>
+                <div class="muted" style="font-size:11.5px;margin-top:2px">${esc(l.so)} &middot; ${esc(stage(l.stage).name)}</div></div>
+              <div class="lt">${ago(l.at)}</div>
+            </div>`).join('')}
+        </div>
+        <div class="card-b" style="border-top:1px solid var(--line-2);padding:11px 18px">
+          <button class="btn ghost sm block" onclick="go('log')">Full activity log</button></div>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:1080px){.dash-grid{grid-template-columns:1fr !important}}</style>`;
+}
+function actionWord(a){
+  return {complete:'completed a stage', hold:'put an order on hold', resume:'released a hold',
+          reject:'rejected & sent back for rework', close:'closed the order'}[a] || a;
+}
+
+/* ---------------- My queue ---------------- */
+function vQueue(){
+  const mine = myQueue(), next = upcoming();
+  return `
+  <div class="page-head"><div><h2>My Work Queue</h2>
+    <p>${ME.dept==='all' ? 'Management view — exceptions across the plant.' : esc(DEPTS[ME.dept].name)+' · orders currently parked at one of your stages.'}</p></div></div>
+  <div class="card" style="margin-bottom:18px">
+    <div class="card-h"><div><h3>Action required now — ${mine.length}</h3>
+      <p class="sub">Open an order to record your update and pass it to the next department.</p></div></div>
+    ${orderRows(mine)}
+  </div>
+  ${ME.dept==='all'?'':`<div class="card">
+    <div class="card-h"><div><h3>Coming to you — ${next.length}</h3><p class="sub">Still upstream, but your department appears later in their route.</p></div></div>
+    ${orderRows(next)}
+  </div>`}`;
+}
+
+/* ---------------- All orders ---------------- */
+function vOrders(){
+  let list = DB.orders;
+  if(SEARCH) list = list.filter(o => (o.so+' '+o.customer+' '+o.product+' '+o.partNo).toLowerCase().includes(SEARCH));
+  if(FILTER.dept)   list = list.filter(o => stage(Math.min(o.currentStage,LAST)).dept===FILTER.dept);
+  if(FILTER.phase)  list = list.filter(o => phaseOf(o)===+FILTER.phase);
+  if(FILTER.status) list = list.filter(o => FILTER.status==='late' ? isLate(o) : o.status===FILTER.status);
+  return `
+  <div class="page-head"><div><h2>All Orders</h2><p>${list.length} of ${DB.orders.length} orders shown${SEARCH?` · matching “${esc(SEARCH)}”`:''}</p></div>
+    <div class="filters">
+      <select class="input" onchange="setFilter('phase',this.value)">
+        <option value="">All phases</option>
+        ${PHASES.map(p=>`<option value="${p.id}" ${FILTER.phase==p.id?'selected':''}>${esc(p.name)}</option>`).join('')}
+      </select>
+      <select class="input" onchange="setFilter('dept',this.value)">
+        <option value="">All departments</option>
+        ${Object.keys(DEPTS).filter(d=>d!=='all').map(d=>`<option value="${d}" ${FILTER.dept===d?'selected':''}>${esc(DEPTS[d].name)}</option>`).join('')}
+      </select>
+      <select class="input" onchange="setFilter('status',this.value)">
+        <option value="">Any status</option>
+        <option value="active" ${FILTER.status==='active'?'selected':''}>In progress</option>
+        <option value="late"   ${FILTER.status==='late'?'selected':''}>Delayed</option>
+        <option value="hold"   ${FILTER.status==='hold'?'selected':''}>On hold</option>
+        <option value="closed" ${FILTER.status==='closed'?'selected':''}>Closed</option>
+      </select>
+      ${(FILTER.dept||FILTER.phase||FILTER.status||SEARCH)?`<button class="btn ghost sm" onclick="clearFilters()">Clear</button>`:''}
+    </div></div>
+  <div class="card">${orderRows(list)}</div>`;
+}
+function setFilter(k,v){ FILTER[k]=v; render(); }
+function clearFilters(){ FILTER={dept:'',phase:'',status:''}; SEARCH=''; const g=$('#globalSearch'); if(g) g.value=''; render(); }
+
+/* ---------------- Live process flow board ---------------- */
+function vFlow(){
+  const active = DB.orders.filter(o=>o.status!=='closed');
+  const at = id => active.filter(o=>o.currentStage===id);
+  return `
+  <div class="page-head"><div><h2>Live Process Flow</h2>
+    <p>The plant process chart, with every live order shown at the exact node it is sitting on right now.</p></div>
+    <div class="filters"><button class="btn ghost sm" onclick="go('orders')">Open order list</button></div></div>
+  <div class="legend">
+    ${PHASES.map(p=>`<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join('')}
+    <span class="muted">Badge = number of orders waiting at that node · click a node to see them</span>
+  </div>
+  ${PHASES.map(p=>`
+    <div class="lane">
+      <div class="lane-label" style="background:${p.color}">${esc(p.short)}</div>
+      <div class="lane-body">
+        ${STAGES.filter(s=>s.phase===p.id).map(s=>{
+          const n = at(s.id).length, late = at(s.id).filter(isLate).length;
+          return `<div class="node ${n?'active':''}" style="--nc:${late?'#dc2626':p.color}" onclick="nodeDrill(${s.id})">
+            ${n?`<span class="badge-n ${late?'':'pulse'}">${n}</span>`:''}
+            <div class="nn">STEP ${s.id}</div>
+            <div class="nt">${esc(s.name)}</div>
+            <div class="nd">${esc(DEPTS[s.dept].name)} · SLA ${s.sla}d</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`).join('')}
+  <div class="card" id="drill" style="margin-top:6px"><div class="card-h"><h3>Click any node above to list the orders standing there.</h3></div></div>`;
+}
+function nodeDrill(id){
+  const list = DB.orders.filter(o=>o.status!=='closed' && o.currentStage===id);
+  const s = stage(id);
+  $('#drill').innerHTML = `<div class="card-h"><div><h3>Step ${id} — ${esc(s.name)}</h3>
+    <p class="sub">${esc(DEPTS[s.dept].name)} · SLA ${s.sla} day(s) · ${esc(s.hint)}</p></div>
+    ${deptChip(s.dept)}</div>${orderRows(list)}`;
+  $('#drill').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+
+/* ---------------- Department load ---------------- */
+function vDepts(){
+  const active = DB.orders.filter(o=>o.status!=='closed');
+  const rows = Object.keys(DEPTS).filter(d=>d!=='all').map(d=>{
+    const held = active.filter(o=>stage(o.currentStage).dept===d);
+    return {d, n:held.length, late:held.filter(isLate).length,
+            val:held.reduce((s,o)=>s+o.value,0), stages:STAGES.filter(s=>s.dept===d).length, orders:held};
+  }).sort((a,b)=>b.n-a.n);
+  const max = Math.max(1,...rows.map(r=>r.n));
+  return `
+  <div class="page-head"><div><h2>Department Load</h2><p>Where the work is piled up right now, and who is holding the line.</p></div></div>
+  <div class="card"><div class="card-b" style="display:grid;gap:16px">
+    ${rows.map(r=>`
+      <div style="display:grid;grid-template-columns:190px 1fr 96px;gap:14px;align-items:center" class="dept-row">
+        <div><b style="font-size:13px">${esc(DEPTS[r.d].name)}</b>
+          <div class="muted" style="font-size:11.5px">${r.stages} process step${r.stages>1?'s':''} owned</div></div>
+        <div><div class="bar" style="height:22px;border-radius:7px">
+            <i style="width:${r.n/max*100}%;background:${DEPTS[r.d].color};border-radius:7px"></i></div>
+          <span class="pct">${r.late?`<b style="color:var(--bad)">${r.late} delayed</b> · `:''}${inr(Math.round(r.val/100000))} L held</span></div>
+        <div style="text-align:right"><b style="font-size:20px" class="mono">${r.n}</b>
+          <div class="muted" style="font-size:11px">orders</div></div>
+      </div>`).join('')}
+  </div></div>
+  <style>@media(max-width:640px){.dept-row{grid-template-columns:1fr 70px !important}.dept-row>div:nth-child(2){grid-column:1/-1}}</style>`;
+}
+
+/* ---------------- Activity log ---------------- */
+function vLog(){
+  return `
+  <div class="page-head"><div><h2>Activity Log</h2><p>Full audit trail — who moved which order, when, and what they wrote.</p></div></div>
+  <div class="card"><div class="card-b">
+    ${DB.log.length? DB.log.map(l=>`
+      <div class="log">
+        <div class="av" style="background:${DEPTS[l.dept].color}">${initials(l.by)}</div>
+        <div class="lb">
+          <b>${esc(l.by)}</b> <span class="muted">${actionWord(l.action)}</span>
+          <div style="font-size:12px;margin-top:2px">
+            <a href="#" onclick="openOrder('${l.so}');return false">${esc(l.so)}</a>
+            <span class="muted"> · Step ${l.stage} ${esc(stage(l.stage).name)} · ${esc(DEPTS[l.dept].name)}</span></div>
+          ${l.note?`<div class="tl-note" style="margin-top:6px">${esc(l.note)}</div>`:''}
+        </div>
+        <div class="lt">${fmtDT(l.at)}</div>
+      </div>`).join('') : `<div class="empty">No activity yet.</div>`}
+  </div></div>`;
+}
+
+/* ---------------- Users & roles (admin) ---------------- */
+function vUsers(){
+  if(ME.dept!=='all') return `<div class="card"><div class="empty">You do not have access to this section.</div></div>`;
+  return `
+  <div class="page-head"><div><h2>Users &amp; Roles</h2><p>Departments wired into the workflow. Sign-in is limited to the admin account in this demo build.</p></div></div>
+  <div class="card"><div class="table-wrap"><table>
+    <thead><tr><th>User</th><th>User ID</th><th>Sign-in password</th><th>Department</th><th>Stages they control</th></tr></thead>
+    <tbody>${USERS.map(u=>`<tr style="cursor:default">
+      <td><div style="display:flex;align-items:center;gap:10px">
+        <div class="avatar" style="background:${DEPTS[u.dept].color};width:30px;height:30px;font-size:11px">${initials(u.name)}</div>
+        <div><b>${esc(u.name)}</b><div class="muted" style="font-size:11.5px">${esc(u.title)}</div></div></div></td>
+      <td class="mono">${esc(u.u)}</td><td class="mono muted">${u.u==='admin' ? esc(u.p) : '&mdash;'}</td>
+      <td>${deptChip(u.dept)}</td>
+      <td style="font-size:12px" class="muted">${u.dept==='all' ? 'All 24 steps (override + close)' :
+        STAGES.filter(s=>s.dept===u.dept).map(s=>s.id).join(', ')}</td>
+    </tr>`).join('')}</tbody></table></div></div>`;
+}
+
+/* ---------------- Order detail ---------------- */
+function vDetail(){
+  const o = DB.orders.find(x=>x.id===OPEN);
+  if(!o) return `<div class="card"><div class="empty">Order not found.</div></div>`;
+  const cur = Math.min(o.currentStage, LAST), st = stage(cur);
+  const hist = i => o.history.filter(h=>h.stage===i);
+  const done = i => o.history.some(h=>h.stage===i && h.action==='complete');
+
+  const phaseBar = PHASES.map(p=>{
+    const ss = STAGES.filter(s=>s.phase===p.id), d = ss.filter(s=>done(s.id)).length;
+    const state = d===ss.length ? 'Complete' : (p.id===st.phase && o.status!=='closed' ? 'In progress' : (d? 'Partial':'Not started'));
+    return `<div class="phase" style="${p.id===st.phase&&o.status!=='closed'?`background:#fff;border-color:${p.color}`:''}">
+      <div class="pn">${esc(p.short)}</div><div class="ps">${state} · ${d}/${ss.length}</div>
+      <div class="pbar"><i style="width:${d/ss.length*100}%;background:${p.color}"></i></div></div>`;
+  }).join('');
+
+  const timeline = STAGES.map(s=>{
+    const rows = hist(s.id), last = rows[rows.length-1];
+    const isDone = done(s.id), isCur = s.id===cur && o.status!=='closed';
+    const rejected = rows.some(h=>h.action==='reject');
+    const cls = isDone ? 'done' : isCur ? (o.status==='hold'?'cur hold':'cur') : rejected ? 'rej' : 'pend';
+    const mark = isDone ? '✓' : isCur ? '●' : s.id;
+    const meta = isDone ? `${esc(last.by)} · ${fmtDT(last.at)}`
+      : isCur ? `Waiting ${daysAt(o).toFixed(1)} of ${s.sla} day SLA${isLate(o)?' — <b style="color:var(--bad)">overdue</b>':''}`
+      : 'Pending';
+    const notes = rows.filter(h=>h.note).map(h=>`<div class="tl-note">
+        <b>${esc(h.by)}</b> · ${actionWord(h.action)} · ${fmtDT(h.at)}<br>${esc(h.note)}</div>`).join('');
+    return `<div class="tl ${cls}">
+      <div class="tl-node">${mark}</div>
+      <div class="tl-body">
+        <div class="tl-t"><b>${s.id}. ${esc(s.name)}</b>${deptChip(s.dept)}
+          ${isCur?`<span class="chip" style="background:var(--brand-50);color:var(--brand)">CURRENT</span>`:''}
+          ${o.status==='hold'&&isCur?`<span class="chip" style="background:var(--warn-bg);color:var(--warn)">HELD</span>`:''}</div>
+        <div class="tl-m">${meta}${isCur?` · <span class="muted">${esc(s.hint)}</span>`:''}</div>
+        ${notes}
+      </div></div>`;
+  }).join('');
+
+  /* --- action panel --- */
+  let panel;
+  if(o.status==='closed'){
+    panel = `<div class="locked" style="background:var(--ok-bg);border-color:#bbf7d0;color:#166534">
+      <b>Order closed</b><br>Delivered and invoiced. Nothing further pending.</div>`;
+  } else if(canAct(o)){
+    const rw = st.reworkTo;
+    panel = `
+      <div class="act-now">
+        <div class="k">Awaiting your action</div>
+        <div class="v">${st.id}. ${esc(st.name)}</div>
+        <div class="d">${esc(st.hint)}</div>
+      </div>
+      <div class="btn-row">
+        ${o.status==='hold'
+          ? `<button class="btn warn" onclick="act('resume','${o.id}')">↥ Release hold &amp; resume</button>`
+          : `<button class="btn ok" onclick="act('complete','${o.id}')">✓ Mark complete &amp; forward${cur<LAST?` to ${esc(DEPTS[stage(cur+1).dept].name)}`:''}</button>
+             <button class="btn ghost" onclick="act('hold','${o.id}')">⏸ Put on hold</button>`}
+        ${rw?`<button class="btn bad" onclick="act('reject','${o.id}')">✕ Reject — send back to step ${rw}</button>`:''}
+      </div>
+      <p class="muted" style="font-size:11.5px;margin:12px 0 0">Signed in as <b>${esc(ME.name)}</b> (${esc(DEPTS[ME.dept].name)}). Your update is stamped with your name and time.</p>`;
+  } else {
+    panel = `<div class="locked">
+      <b>Currently with ${esc(DEPTS[st.dept].name)}</b><br>
+      Step ${st.id} — ${esc(st.name)}.<br><br>
+      You are signed in as ${esc(DEPTS[ME.dept].name)}, so this stage is read-only for you.
+      ${STAGES.slice(cur).some(s=>s.dept===ME.dept)
+        ? `<br><br>Your next step on this order: <b>step ${STAGES.slice(cur).find(s=>s.dept===ME.dept).id}</b>.` : ''}</div>`;
+  }
+
+  const fact = (k,v) => `<div class="fact"><div class="k">${k}</div><div class="v">${v}</div></div>`;
+  const dueIn = Math.round((o.dueDate-Date.now())/DAY);
+
+  return `
+  <div class="page-head">
+    <div><button class="btn ghost sm" onclick="go('orders')" style="margin-bottom:9px">&larr; Back to orders</button>
+      <h2>${esc(o.so)} &nbsp;<span style="font-weight:500;color:var(--muted);font-size:15px">${esc(o.customer)}</span></h2>
+      <p>${esc(o.product)} · ${esc(o.partNo)}</p></div>
+    <div style="display:flex;gap:8px;align-items:center">${statusChip(o)}
+      <span class="chip" style="background:${phaseColor(st.phase)}18;color:${phaseColor(st.phase)}">${esc(PHASES[st.phase-1].name)}</span></div>
+  </div>
+
+  <div class="detail-grid">
+    <div style="display:grid;gap:18px;min-width:0">
+      <div class="card"><div class="card-b">
+        <div class="od-head">
+          <div style="flex:1;min-width:220px">
+            <div class="muted" style="font-size:11.5px;font-weight:650;text-transform:uppercase;letter-spacing:.05em">Overall progress</div>
+            <div style="display:flex;align-items:center;gap:12px;margin-top:7px">
+              <div class="bar" style="flex:1;height:9px"><i style="width:${o.status==='closed'?100:pct(o)}%;background:${phaseColor(st.phase)}"></i></div>
+              <b class="mono" style="font-size:16px">${o.status==='closed'?100:pct(o)}%</b>
+            </div>
+            <div class="muted" style="font-size:11.5px;margin-top:5px">Step ${cur} of ${LAST} · ${o.history.filter(h=>h.action==='complete').length} stages signed off</div>
+          </div>
+        </div>
+        <div class="phasebar">${phaseBar}</div>
+        <div class="od-facts">
+          ${fact('SO Date', fmtDate(o.soDate))}
+          ${fact('Delivery Due', `${fmtDate(o.dueDate)} <span class="muted" style="font-weight:500">(${dueIn>=0?'in '+dueIn+'d':Math.abs(dueIn)+'d late'})</span>`)}
+          ${fact('SO Type', esc(o.type))}
+          ${fact('Quantity', o.qty+' '+o.uom)}
+          ${fact('HSN Code', esc(o.hsn))}
+          ${fact('Order Value', inr(o.value))}
+          ${fact('Priority', esc(o.priority))}
+          ${fact('Time at stage', o.status==='closed'?'—':daysAt(o).toFixed(1)+' days')}
+        </div>
+      </div></div>
+
+      <div class="card">
+        <div class="card-h"><div><h3>Process timeline</h3><p class="sub">All 24 steps — completed, current and pending — with remarks from each department.</p></div></div>
+        <div class="card-b"><div class="timeline">${timeline}</div></div>
+      </div>
+    </div>
+
+    <div style="display:grid;gap:18px">
+      <div class="card"><div class="card-h"><h3>Update this order</h3></div><div class="card-b">${panel}</div></div>
+      <div class="card"><div class="card-h"><h3>Order history</h3></div><div class="card-b" style="padding-top:4px">
+        ${[...o.history].reverse().slice(0,10).map(h=>`
+          <div class="log"><div class="av" style="background:${DEPTS[h.dept].color}">${initials(h.by)}</div>
+            <div class="lb"><b>${esc(h.by)}</b> <span class="muted">${actionWord(h.action)}</span>
+              <div class="muted" style="font-size:11.5px;margin-top:2px">Step ${h.stage} · ${esc(stage(h.stage).name)}</div></div>
+            <div class="lt">${ago(h.at)}</div></div>`).join('') || '<div class="empty">No updates yet.</div>'}
+      </div></div>
+    </div>
+  </div>`;
+}
+
+/* =========================================================================
+   ACTIONS
+   ========================================================================= */
+const ACT_META = {
+  complete:{title:'Complete this stage', cta:'Complete & forward', cls:'ok',
+            sub:'The order moves to the next department immediately.'},
+  hold:    {title:'Put order on hold',   cta:'Confirm hold',       cls:'warn',
+            sub:'The order stays at this stage and is flagged as blocked.', need:true},
+  resume:  {title:'Release hold',        cta:'Resume order',       cls:'',
+            sub:'Work resumes at the current stage.'},
+  reject:  {title:'Reject & send back',  cta:'Reject for rework',  cls:'bad',
+            sub:'The order returns to an earlier step for rework.', need:true}
+};
+function act(kind, id){
+  const o = DB.orders.find(x=>x.id===id), m = ACT_META[kind], st = stage(o.currentStage);
+  const target = kind==='reject' ? stage(st.reworkTo) : (kind==='complete' && o.currentStage<LAST ? stage(o.currentStage+1) : null);
+  $('#modalHost').innerHTML = `
+    <div class="overlay" onclick="if(event.target===this)closeModal()">
+      <div class="modal">
+        <h3>${m.title}</h3>
+        <p class="sub">${esc(o.so)} · Step ${st.id} — ${esc(st.name)}</p>
+        <div class="act-now" style="margin-bottom:14px">
+          <div class="k">${kind==='reject'?'Returns to':kind==='complete'?'Next owner':'Stays with'}</div>
+          <div class="v">${target ? esc(target.id+'. '+target.name) : (kind==='complete'?'Order closes here':esc(st.name))}</div>
+          <div class="d">${target ? esc(DEPTS[target.dept].name) : esc(DEPTS[st.dept].name)} · ${esc(m.sub)}</div>
+        </div>
+        <label class="field"><span>Remarks ${m.need?'<b style="color:var(--bad)">*</b>':'<span class="muted">(optional)</span>'}</span>
+          <textarea class="input" id="actNote" placeholder="${kind==='reject'?'What failed, and what needs redoing…':'Inspection result, document reference, batch no…'}"></textarea></label>
+        <div style="display:flex;gap:8px;justify-content:flex-end">
+          <button class="btn ghost" onclick="closeModal()">Cancel</button>
+          <button class="btn ${m.cls}" onclick="commit('${kind}','${id}')">${m.cta}</button>
+        </div>
+      </div></div>`;
+  setTimeout(()=>{const n=$('#actNote'); if(n) n.focus();},30);
+}
+function closeModal(){ $('#modalHost').innerHTML=''; }
+
+function commit(kind, id){
+  const o = DB.orders.find(x=>x.id===id), note = ($('#actNote').value||'').trim(), from = o.currentStage;
+  if(ACT_META[kind].need && !note){ toast('Please add a remark — it goes on the audit trail','bad'); return; }
+  const entry = {stage:from, action:kind, at:Date.now(), by:ME.name, dept:ME.dept, note};
+  o.history.push(entry); DB.log.unshift({...entry, so:o.so}); DB.log = DB.log.slice(0,200);
+
+  if(kind==='complete'){
+    o.status='active';
+    if(from>=LAST){ o.currentStage=LAST+1; o.status='closed'; toast(o.so+' closed — order complete','ok'); }
+    else { o.currentStage=from+1; o.stageSince=Date.now();
+           toast(`${o.so} forwarded to ${DEPTS[stage(o.currentStage).dept].name}`,'ok'); }
+  } else if(kind==='hold'){ o.status='hold'; toast(o.so+' put on hold'); }
+  else if(kind==='resume'){ o.status='active'; o.stageSince=Date.now(); toast(o.so+' resumed','ok'); }
+  else if(kind==='reject'){ o.currentStage = stage(from).reworkTo; o.status='active'; o.stageSince=Date.now();
+    toast(`${o.so} sent back to step ${o.currentStage} for rework`,'bad'); }
+
+  save(); closeModal(); render();
+}
+
+/* =========================================================================
+   BOOT
+   ========================================================================= */
+load();
+renderCreds();
+$('#loginForm').addEventListener('submit', doLogin);
+document.addEventListener('keydown', e => { if(e.key==='Escape') closeModal(); });
+(function restore(){
+  let id=null; try{ id = localStorage.getItem(SESS_KEY); }catch(e){}
+  const u = LOGIN_USERS.find(x=>x.u===id);
+  if(u){ ME=u; enterApp(); }
+})();
+</script>
+</body>
+</html>
