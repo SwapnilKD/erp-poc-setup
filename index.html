@@ -247,6 +247,12 @@ tbody tr:hover{background:#fafcff}
 .act-now .d{font-size:12px; color:var(--ink-2); margin-top:4px}
 .locked{background:var(--line-2); border:1px dashed var(--line); border-radius:9px; padding:16px; text-align:center; color:var(--muted); font-size:12.5px}
 .btn-row{display:flex; flex-direction:column; gap:8px}
+/* action-panel buttons sit in a narrow column: let long labels wrap inside the padding
+   instead of running past the button's edges */
+.btn{max-width:100%}
+.btn-row .btn{white-space:normal; text-align:center; line-height:1.3; padding:10px 16px; min-height:40px}
+.btn.stack{flex-direction:column; gap:2px; padding:9px 16px}
+.btn.stack .btn-sub{font-size:11.5px; font-weight:500; opacity:.92}
 
 /* ---------- LIVE FLOW BOARD ---------- */
 .lane{display:grid; grid-template-columns:52px 1fr; border:1px solid var(--line); border-radius:var(--r); overflow:hidden; margin-bottom:14px; background:#fff; box-shadow:var(--shadow)}
@@ -1085,7 +1091,9 @@ function vDetail(){
       <div class="btn-row">
         ${o.status==='hold'
           ? `<button class="btn warn" onclick="act('resume','${o.id}')">↥ Release hold &amp; resume</button>`
-          : `<button class="btn ok" onclick="act('complete','${o.id}')">✓ Mark complete &amp; forward${cur<LAST?` to ${esc(DEPTS[stage(cur+1).dept].name)}`:''}</button>
+          : `<button class="btn ok stack" onclick="act('complete','${o.id}')">${cur<LAST
+              ? `<span>✓ Mark complete &amp; forward</span><span class="btn-sub">to ${esc(DEPTS[stage(cur+1).dept].name)} · step ${cur+1}</span>`
+              : `<span>✓ Mark complete &amp; close order</span><span class="btn-sub">final step — order is delivered</span>`}</button>
              <button class="btn ghost" onclick="act('hold','${o.id}')">⏸ Put on hold</button>`}
         ${cur>1?`<button class="btn bad" onclick="act('sendback','${o.id}')">↩ Send back to an earlier step</button>`:''}
       </div>
