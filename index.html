@@ -53,7 +53,7 @@ html,body{max-width:100%; overflow-x:hidden}
 .btn.block{width:100%}
 .btn:disabled{opacity:.45; cursor:not-allowed}
 .field{display:block; margin-bottom:14px}
-.field label{display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:6px}
+.field>span{display:block; font-size:12px; font-weight:600; color:var(--ink-2); margin-bottom:6px}
 .input{
   width:100%; padding:10px 12px; border:1px solid var(--line); border-radius:8px;
   background:#fff; color:var(--ink); outline:none; transition:border-color .15s, box-shadow .15s;
@@ -103,21 +103,12 @@ textarea.input{resize:vertical; min-height:70px}
   background:var(--bad-bg); color:var(--bad); border:1px solid #fecaca;
   padding:9px 12px; border-radius:8px; font-size:12.5px; font-weight:600; margin-bottom:14px;
 }
-.cred-head{
-  display:flex; justify-content:space-between; align-items:center;
-  margin:26px 0 10px; font-size:12px; font-weight:700; color:var(--ink-2);
-  text-transform:uppercase; letter-spacing:.05em;
+.login-note{
+  margin-top:20px; padding:12px 14px; background:var(--line-2); border:1px solid var(--line);
+  border-radius:9px; font-size:12.5px; color:var(--ink-2); display:grid; gap:6px; line-height:1.55;
 }
-.cred-grid{display:grid; grid-template-columns:1fr; gap:7px}
-.cred{
-  text-align:left; background:#fff; border:1px solid var(--line); border-radius:8px;
-  padding:8px 10px; display:flex; flex-direction:column; gap:1px; outline:none;
-  transition:border-color .13s, background .13s, box-shadow .13s, transform .13s;
-}
-.cred:hover{border-color:var(--brand); background:var(--brand-50); transform:translateY(-1px)}
-.cred:focus-visible{border-color:var(--brand); box-shadow:0 0 0 3px var(--brand-50)}
-.cred b{font-size:12px; font-weight:650; color:var(--ink)}
-.cred span{font-size:10.5px; color:var(--muted)}
+.login-note code{background:#fff; border:1px solid var(--line); padding:1px 6px; border-radius:5px; font-size:12px}
+.login-note .users a{font-weight:600}
 
 /* ---------- APP SHELL ---------- */
 #appView{min-height:100vh}
@@ -234,7 +225,9 @@ tbody tr:hover{background:#fafcff}
   border-radius:0 7px 7px 0; font-size:12px; color:var(--ink-2);
 }
 .tl.cur .tl-note{background:var(--brand-50); border-left-color:var(--brand)}
-.tl.rej .tl-note{background:var(--bad-bg); border-left-color:var(--bad); color:#991b1b}
+.tl.rej .tl-note,.tl .tl-note.back,.tl-note.back{background:var(--bad-bg); border-left-color:var(--bad); color:#991b1b}
+.tl.redo .tl-node{border-color:var(--warn); border-style:dashed; color:var(--warn)}
+.tl.redo .tl-t b{color:var(--ink-2)}
 
 /* ---------- ACTION PANEL ---------- */
 .act-now{border:1px solid var(--brand); background:var(--brand-50); border-radius:9px; padding:13px 14px; margin-bottom:14px}
@@ -257,6 +250,7 @@ tbody tr:hover{background:#fafcff}
 }
 .node:hover{border-color:var(--brand); transform:translateY(-2px); box-shadow:0 6px 16px rgba(15,23,42,.09)}
 .node.active{border-color:var(--nc); background:#fff; box-shadow:0 0 0 3px color-mix(in srgb,var(--nc) 15%,transparent)}
+.node.mine{outline:2px dashed var(--brand); outline-offset:2px}
 .node .nn{font-size:10px; font-weight:700; color:var(--muted)}
 .node .nt{font-size:12.5px; font-weight:640; margin-top:3px; line-height:1.3}
 .node .nd{font-size:10.5px; color:var(--muted); margin-top:5px}
@@ -315,10 +309,9 @@ tbody tr:hover{background:#fafcff}
   .scrim{position:fixed; inset:58px 0 0; background:rgba(15,23,42,.42); z-index:50}
 }
 @media(max-width:620px){
-  .cred-grid{grid-template-columns:1fr}
   .page-head h2{font-size:18px}
   .kpi .val{font-size:22px}
-  th:nth-child(3),td:nth-child(3),th:nth-child(6),td:nth-child(6){display:none}
+  .hide-sm{display:none}
   .lane-body{padding:11px}
   .node{min-width:136px}
 }
@@ -351,15 +344,18 @@ tbody tr:hover{background:#fafcff}
       <div id="loginErr" class="err hide"></div>
       <form id="loginForm" autocomplete="off">
         <label class="field"><span>User ID</span>
-          <input class="input" id="luser" placeholder="e.g. admin" autocapitalize="none" spellcheck="false">
+          <input class="input" id="luser" value="admin" placeholder="e.g. admin" autocapitalize="none" spellcheck="false">
         </label>
         <label class="field"><span>Password</span>
-          <input class="input" id="lpass" type="password" placeholder="••••••••">
+          <input class="input" id="lpass" type="password" value="password" placeholder="••••••••">
         </label>
         <button class="btn block" type="submit" style="height:42px">Sign in</button>
       </form>
-      <div class="cred-head"><span>Demo account</span><span class="muted" style="text-transform:none;letter-spacing:0;font-weight:500">tap to fill</span></div>
-      <div class="cred-grid" id="credGrid"></div>
+      <div class="login-note">
+        <div><b>Demo logins</b> — every account uses the password <code>password</code></div>
+        <div class="users">Usernames: <span id="userList"></span></div>
+        <div class="muted" style="font-size:11.5px">Tap a username to fill it in. <b>admin</b> sees the whole plant; each department sees and acts on its own stages.</div>
+      </div>
     </div>
   </div>
 </div>
@@ -388,9 +384,9 @@ tbody tr:hover{background:#fafcff}
       <button class="nav-item" data-view="flow" onclick="go('flow')"><span class="ico">⇄</span> Live Process Flow</button>
       <button class="nav-item" data-view="depts" onclick="go('depts')"><span class="ico">◫</span> Department Load</button>
       <button class="nav-item" data-view="log" onclick="go('log')"><span class="ico">≡</span> Activity Log</button>
-      <div class="nav-label">Admin</div>
+      <div class="nav-label" id="navAdminLabel">Admin</div>
       <button class="nav-item" data-view="users" onclick="go('users')"><span class="ico">◉</span> Users &amp; Roles</button>
-      <button class="nav-item" onclick="resetDemo()"><span class="ico">↺</span> Reset Demo Data</button>
+      <button class="nav-item" id="navReset" onclick="resetDemo()"><span class="ico">↺</span> Reset Demo Data</button>
       <div class="sidebar-foot">Signed in as <b id="footUser"></b><br>Department: <span id="footDept"></span></div>
     </aside>
 
@@ -407,7 +403,8 @@ tbody tr:hover{background:#fafcff}
    so an update made by one department is visible when another logs in.
    ========================================================================= */
 
-const DB_KEY = 'proflow_db_v1', SESS_KEY = 'proflow_session_v1';
+/* v2: adds send-back history entries ({action:'sendback', to}) and fixes seed timing */
+const DB_KEY = 'proflow_db_v2', SESS_KEY = 'proflow_session_v2';
 const DAY = 86400000;
 
 /* ---------- Departments ---------- */
@@ -465,22 +462,34 @@ const STAGES = [
 const LAST = STAGES.length;
 const stage = id => STAGES.find(s => s.id === id);
 
-/* ---------- Demo users ---------- */
+/* ---------- Demo users (one shared demo password) ---------- */
+const DEMO_PASSWORD = 'password';
 const USERS = [
-  {u:'admin',      p:'admin@123',      name:'R. Kulkarni',  title:'Plant Head',              dept:'all'},
-  {u:'sales',      p:'sales@123',      name:'P. Sharma',    title:'Sales Coordinator',       dept:'sales'},
-  {u:'design',     p:'design@123',     name:'A. Nair',      title:'Design Engineer',         dept:'design'},
-  {u:'purchase',   p:'purchase@123',   name:'S. Patil',     title:'Purchase Officer',        dept:'purchase'},
-  {u:'ppc',        p:'ppc@123',        name:'M. Joshi',     title:'PPC Executive',           dept:'ppc'},
-  {u:'quality',    p:'quality@123',    name:'V. Rane',      title:'QA Inspector',            dept:'quality'},
-  {u:'store',      p:'store@123',      name:'D. Yadav',     title:'Store Keeper',            dept:'store'},
-  {u:'production', p:'production@123', name:'K. Mhatre',    title:'Shop Floor Supervisor',   dept:'production'},
-  {u:'dispatch',   p:'dispatch@123',   name:'T. Gupta',     title:'Dispatch Incharge',       dept:'dispatch'},
-  {u:'finance',    p:'finance@123',    name:'N. Iyer',      title:'Accounts Manager',        dept:'finance'}
-];
+  {u:'admin',      name:'R. Kulkarni',  title:'Plant Head',              dept:'all'},
+  {u:'sales',      name:'P. Sharma',    title:'Sales Coordinator',       dept:'sales'},
+  {u:'design',     name:'A. Nair',      title:'Design Engineer',         dept:'design'},
+  {u:'purchase',   name:'S. Patil',     title:'Purchase Officer',        dept:'purchase'},
+  {u:'ppc',        name:'M. Joshi',     title:'PPC Executive',           dept:'ppc'},
+  {u:'quality',    name:'V. Rane',      title:'QA Inspector',            dept:'quality'},
+  {u:'store',      name:'D. Yadav',     title:'Store Keeper',            dept:'store'},
+  {u:'production', name:'K. Mhatre',    title:'Shop Floor Supervisor',   dept:'production'},
+  {u:'dispatch',   name:'T. Gupta',     title:'Dispatch Incharge',       dept:'dispatch'},
+  {u:'finance',    name:'N. Iyer',      title:'Accounts Manager',        dept:'finance'}
+].map(u => ({...u, p:DEMO_PASSWORD}));
+const LOGIN_USERS = USERS;
 
-/* Only the admin account can sign in to this demo build. */
-const LOGIN_USERS = USERS.filter(u => u.u === 'admin');
+/* ---------- Role access ----------
+   admin  : every page, can act on any order at any stage, can reset demo data.
+   others : their own dashboard, queue, all orders (read-only unless the order
+            is at one of their stages), flow board and their department's log. */
+const ADMIN_VIEWS = ['dashboard','queue','orders','flow','depts','log','users','detail'];
+const ROLE_VIEWS  = ['dashboard','queue','orders','flow','log','detail'];
+const VALUE_DEPTS = ['all','sales','purchase','finance'];   // who may see order value (₹)
+const isAdmin     = () => !!ME && ME.dept === 'all';
+const canView     = v => (isAdmin() ? ADMIN_VIEWS : ROLE_VIEWS).includes(v);
+const canSeeValue = () => VALUE_DEPTS.includes(ME.dept);
+const VIEW_NAMES  = {dashboard:'Dashboard', queue:'My Work Queue', orders:'All Orders', flow:'Live Process Flow',
+                     depts:'Department Load', log:'Activity Log', users:'Users & Roles'};
 
 /* ---------- Helpers ---------- */
 const $  = s => document.querySelector(s);
@@ -494,7 +503,12 @@ const ago = t => { const d=Date.now()-t, h=d/3600000;
   if(h<24) return Math.round(h)+' hr ago';
   return Math.round(h/24)+' day'+(Math.round(h/24)>1?'s':'')+' ago'; };
 const daysAt = o => Math.max(0,(Date.now()-o.stageSince)/DAY);
-const isLate = o => o.status!=='closed' && daysAt(o) > stage(o.currentStage).sla;
+/* held orders are reported as "On Hold", not double-counted as delayed */
+const isLate = o => o.status==='active' && daysAt(o) > stage(o.currentStage).sla;
+/* history is kept in time order; an order is "sent back" until the target stage is completed */
+const lastEv = o => o.history[o.history.length-1];
+const isReturned = o => { const l = lastEv(o);
+  return o.status!=='closed' && !!l && (l.action==='sendback'||l.action==='reject') && l.to===o.currentStage; };
 const pct = o => Math.round(((o.currentStage-1)/LAST)*100);
 const phaseOf = o => stage(o.currentStage).phase;
 const phaseColor = id => (PHASES.find(p=>p.id===id)||{}).color;
@@ -518,6 +532,9 @@ function seed(){
     ['SO-2609-007','Alfa Laval India','Heat Exchanger Stand','HES-70','73269099',24,  790000,'Export',  2, 'Low',   1],
     ['SO-2609-006','Praj Industries','Fermenter Access Ladder','FAL-15','73084000',15, 520000,'Domestic',17,'High',  8]
   ];
+  // orders that have been parked at their current stage for a set time
+  // (applied before the history is built so the timeline stays consistent)
+  const STAGE_SINCE_DAYS = {'SO-2609-012':4.2, 'SO-2609-013':3.6};
   const orders = defs.map(d => {
     const [so,cust,prod,part,hsn,qty,val,type,cur,pri,ageDays] = d;
     const soDate = now - ageDays*DAY;
@@ -531,8 +548,11 @@ function seed(){
     // build a believable trail: spread completions across the real elapsed
     // window (SO date -> the moment the current stage started), weighted by SLA
     if (cur<=LAST) o.stageSince = Math.min(o.stageSince, now-3600000);
+    // a young order cannot have reached its current stage before the SO existed
+    if (o.stageSince < soDate + (now-soDate)*0.2) o.stageSince = soDate + (now-soDate)*0.5;
+    if (STAGE_SINCE_DAYS[so]) o.stageSince = now - STAGE_SINCE_DAYS[so]*DAY;
     const done = STAGES.slice(0, cur-1);
-    const span = Math.max(DAY, (cur<=LAST ? o.stageSince : now) - soDate);
+    const span = Math.max(3600000, (cur<=LAST ? o.stageSince : now) - soDate);
     const tot  = done.reduce((s,st)=>s+st.sla,0) || 1;
     let acc = 0;
     done.forEach(st => {
@@ -544,13 +564,19 @@ function seed(){
   });
   // a couple of hand-set exceptions so the demo shows real life
   const a = orders.find(o=>o.so==='SO-2609-012');
-  a.status='hold'; a.stageSince = now - 4.2*DAY;
-  a.history.push({stage:a.currentStage, action:'hold', at:now-4.2*DAY, by:'T. Gupta', dept:'dispatch',
+  a.status='hold';
+  a.history.push({stage:a.currentStage, action:'hold', at:a.stageSince + 2*3600000, by:'T. Gupta', dept:'dispatch',
                   note:'Customer requested dispatch to be held till their site crane is available.'});
+  // Thermax: fabrication passed once, QA sent it back from in-process inspection,
+  // then fabrication was redone and passed — all before the current stage began.
   const b = orders.find(o=>o.so==='SO-2609-013');
-  b.stageSince = now - 3.6*DAY;
-  b.history.push({stage:17, action:'reject', at:now-5*DAY, by:'V. Rane', dept:'quality',
-                  note:'Weld porosity found on 3 of 18 modules — returned to fabrication for rework.'});
+  const doneAt = id => b.history.find(h=>h.stage===id && h.action==='complete').at;
+  const t15 = doneAt(15), gap = doneAt(16) - t15;
+  b.history.push(
+    {stage:16, action:'complete', at:Math.round(t15+gap*.25), by:'K. Mhatre', dept:'production', note:''},
+    {stage:17, action:'sendback', to:16, at:Math.round(t15+gap*.5), by:'V. Rane', dept:'quality',
+     note:'Weld porosity found on 3 of 18 modules — returned to fabrication for rework.'});
+  b.history.sort((x,y)=>x.at-y.at);
 
   const log = [];
   orders.forEach(o => o.history.forEach(h => log.push({...h, so:o.so})));
@@ -564,27 +590,28 @@ function load(){ try{ DB = JSON.parse(localStorage.getItem(DB_KEY)); }catch(e){ 
   if(!DB || !DB.orders) { DB = seed(); save(); } }
 function save(){ try{ localStorage.setItem(DB_KEY, JSON.stringify(DB)); }catch(e){} }
 function resetDemo(){
+  if(!isAdmin()) return;
   if(!confirm('Reset all demo orders and activity back to their original state?')) return;
   DB = seed(); save(); OPEN=null; render(); toast('Demo data restored','ok');
 }
 
 /* ---------- Auth ---------- */
 function renderCreds(){
-  $('#credGrid').innerHTML = LOGIN_USERS.map(u => `
-    <button type="button" class="cred" onclick="fillCred('${u.u}')">
-      <b>${esc(u.u)}</b><span>${esc(DEPTS[u.dept].name)}</span>
-    </button>`).join('');
+  $('#userList').innerHTML = LOGIN_USERS.map(u =>
+    `<a href="#" title="${esc(u.title)} · ${esc(DEPTS[u.dept].name)}" onclick="fillCred('${u.u}');return false">${esc(u.u)}</a>`
+  ).join(', ');
 }
 function fillCred(id){
   const u = LOGIN_USERS.find(x=>x.u===id);
   $('#luser').value = u.u; $('#lpass').value = u.p; $('#loginErr').classList.add('hide');
 }
+function prefillAdmin(){ fillCred('admin'); }
 function doLogin(e){
   e.preventDefault();
   const id = $('#luser').value.trim().toLowerCase(), pw = $('#lpass').value;
   const u = LOGIN_USERS.find(x=>x.u===id && x.p===pw);
   if(!u){
-    const err = $('#loginErr'); err.textContent = 'Invalid user ID or password. Tap the demo account below to auto-fill.';
+    const err = $('#loginErr'); err.textContent = 'Invalid user ID or password. Every demo account uses the password “password”.';
     err.classList.remove('hide'); return;
   }
   ME = u; sessionSet(u.u); enterApp();
@@ -593,15 +620,18 @@ function sessionSet(id){ try{ localStorage.setItem(SESS_KEY, id); }catch(e){} }
 function logout(){
   try{ localStorage.removeItem(SESS_KEY); }catch(e){}
   ME=null; OPEN=null; VIEW='dashboard';
+  closeModal(); closeNav(); FILTER={dept:'',phase:'',status:''}; SEARCH=''; $('#globalSearch').value='';
   $('#appView').classList.add('hide'); $('#loginView').classList.remove('hide');
-  $('#lpass').value=''; toast('Signed out');
+  prefillAdmin(); toast('Signed out');
 }
 function enterApp(){
   $('#loginView').classList.add('hide'); $('#appView').classList.remove('hide');
   $('#uName').textContent = ME.name; $('#uRole').textContent = ME.title;
   $('#footUser').textContent = ME.name; $('#footDept').textContent = DEPTS[ME.dept].name;
   const av = $('#uAvatar'); av.textContent = initials(ME.name); av.style.background = DEPTS[ME.dept].color;
-  $('[data-view="users"]').style.display = ME.dept==='all' ? '' : 'none';
+  // sidebar shows only the pages this role may open
+  document.querySelectorAll('.nav-item[data-view]').forEach(b => b.style.display = canView(b.dataset.view) ? '' : 'none');
+  $('#navReset').style.display = $('#navAdminLabel').style.display = isAdmin() ? '' : 'none';
   VIEW = 'dashboard'; render();
   toast('Welcome back, ' + ME.name.split(' ').pop(), 'ok');
 }
@@ -641,14 +671,31 @@ function render(){
   const qc = $('#queueCount'); qc.textContent = q; qc.style.display = q ? '' : 'none';
   const views = {dashboard:vDashboard, queue:vQueue, orders:vOrders, flow:vFlow,
                  depts:vDepts, log:vLog, users:vUsers, detail:vDetail};
-  $('#main').innerHTML = (views[VIEW] || vDashboard)();
+  $('#main').innerHTML = canView(VIEW) ? (views[VIEW] || vDashboard)() : vNoAccess();
+}
+function vNoAccess(){
+  return `<div class="card"><div class="empty"><div class="big">⛔</div>
+    <b>${esc(VIEW_NAMES[VIEW]||'This page')}</b> is available to the admin account only.<br>
+    <button class="btn ghost sm" style="margin-top:14px" onclick="go('dashboard')">Back to my dashboard</button></div></div>`;
 }
 
 function statusChip(o){
   if(o.status==='closed') return `<span class="chip" style="background:var(--ok-bg);color:var(--ok)"><i class="dot"></i>Closed</span>`;
   if(o.status==='hold')   return `<span class="chip" style="background:var(--warn-bg);color:var(--warn)"><i class="dot"></i>On Hold</span>`;
-  if(isLate(o))           return `<span class="chip" style="background:var(--bad-bg);color:var(--bad)"><i class="dot"></i>Delayed</span>`;
-  return `<span class="chip" style="background:var(--brand-50);color:var(--brand)"><i class="dot"></i>In Progress</span>`;
+  const back = isReturned(o) ? ` <span class="chip" style="background:#fff7ed;color:#c2410c" title="Sent back from step ${lastEv(o).stage}">↩ Sent back</span>` : '';
+  if(isLate(o))           return `<span class="chip" style="background:var(--bad-bg);color:var(--bad)"><i class="dot"></i>Delayed</span>${back}`;
+  return `<span class="chip" style="background:var(--brand-50);color:var(--brand)"><i class="dot"></i>In Progress</span>${back}`;
+}
+/* log entries a department should see: its own actions, plus anything done at or sent to one of its stages */
+const involvesDept = (l, d) => l.dept===d || stage(l.stage).dept===d || (!!l.to && stage(l.to).dept===d);
+const visibleLog = () => isAdmin() ? DB.log : DB.log.filter(l => involvesDept(l, ME.dept));
+function logLine(l, withSo){
+  return `<div class="log">
+    <div class="av" style="background:${DEPTS[l.dept].color}">${initials(l.by)}</div>
+    <div class="lb"><b>${esc(l.by)}</b> <span class="muted">${actionWord(l)}</span>
+      <div class="muted" style="font-size:11.5px;margin-top:2px">${withSo?esc(l.so)+' &middot; ':''}Step ${l.stage} ${esc(stage(l.stage).name)}</div></div>
+    <div class="lt">${ago(l.at)}</div>
+  </div>`;
 }
 function deptChip(d){
   return `<span class="chip" style="background:${DEPTS[d].color}14;color:${DEPTS[d].color}">${esc(DEPTS[d].name)}</span>`;
@@ -659,34 +706,36 @@ function orderRows(list, compact){
   if(!list.length) return `<div class="empty"><div class="big">◎</div>Nothing here right now.</div>`;
   return `<div class="table-wrap"><table>
     <thead><tr>
-      <th>Sales Order</th><th>Customer</th>${compact?'':'<th>Product</th>'}
-      <th>Current Stage</th><th>Owner</th><th>Progress</th><th>Status</th>${compact?'':'<th>Waiting</th>'}
+      <th>Sales Order</th><th>Customer</th>${compact?'':'<th class="hide-sm">Product</th>'}
+      <th>Current Stage</th><th class="hide-sm">Owner</th><th>Progress</th><th>Status</th>${compact?'':'<th class="hide-sm">Waiting</th>'}
     </tr></thead><tbody>
     ${list.map(o=>{ const st = stage(Math.min(o.currentStage,LAST)); return `
       <tr onclick="openOrder('${o.id}')">
         <td class="so-cell"><b>${esc(o.so)}</b><span>${esc(o.type)} &middot; ${esc(o.priority)} priority</span></td>
         <td>${esc(o.customer)}${compact?`<br><span class="muted" style="font-size:11.5px">${esc(o.partNo)}</span>`:''}</td>
-        ${compact?'':`<td>${esc(o.product)}<br><span class="muted" style="font-size:11.5px">${esc(o.partNo)} &middot; ${o.qty} ${o.uom}</span></td>`}
+        ${compact?'':`<td class="hide-sm">${esc(o.product)}<br><span class="muted" style="font-size:11.5px">${esc(o.partNo)} &middot; ${o.qty} ${o.uom}</span></td>`}
         <td><b style="font-size:12.5px">${o.status==='closed'?'Completed':esc(st.id+'. '+st.name)}</b></td>
-        <td>${deptChip(o.status==='closed'?'finance':st.dept)}</td>
+        <td class="hide-sm">${deptChip(o.status==='closed'?'finance':st.dept)}</td>
         <td style="min-width:120px">
           <div class="bar"><i style="width:${o.status==='closed'?100:pct(o)}%;background:${phaseColor(st.phase)}"></i></div>
           <span class="pct mono">${o.status==='closed'?100:pct(o)}% &middot; step ${Math.min(o.currentStage,LAST)}/${LAST}</span>
         </td>
         <td>${statusChip(o)}</td>
-        ${compact?'':`<td class="mono" style="font-size:12px;color:${isLate(o)?'var(--bad)':'var(--muted)'}">${o.status==='closed'?'—':daysAt(o).toFixed(1)+' d'}</td>`}
+        ${compact?'':`<td class="mono hide-sm" style="font-size:12px;color:${isLate(o)?'var(--bad)':'var(--muted)'}">${o.status==='closed'?'—':daysAt(o).toFixed(1)+' d'}</td>`}
       </tr>`;}).join('')}
     </tbody></table></div>`;
 }
 
 /* ---------------- Dashboard ---------------- */
+const kpi = (lbl,val,sub,c)=>`<div class="kpi" style="--accent:${c}"><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
+
 function vDashboard(){
+  if(!isAdmin()) return vRoleDashboard();
   const os = DB.orders, active = os.filter(o=>o.status!=='closed');
   const late = active.filter(isLate), hold = active.filter(o=>o.status==='hold');
   const val = active.reduce((s,o)=>s+o.value,0);
   const mine = myQueue();
   const byPhase = PHASES.map(p => ({...p, n: active.filter(o=>phaseOf(o)===p.id).length}));
-  const kpi = (lbl,val,sub,c)=>`<div class="kpi" style="--accent:${c}"><div class="lbl">${lbl}</div><div class="val">${val}</div><div class="sub">${sub}</div></div>`;
 
   return `
   <div class="page-head">
@@ -698,7 +747,7 @@ function vDashboard(){
     ${kpi('Order Value (open)', inr(Math.round(val/100000))+' L', 'across '+active.length+' live orders','#0d9488')}
     ${kpi('Delayed', late.length, late.length?'past stage SLA — needs push':'everything within SLA','#dc2626')}
     ${kpi('On Hold', hold.length, 'blocked / customer hold','#d97706')}
-    ${kpi('Dispatched', os.filter(o=>o.currentStage>=22).length, 'at or past gate-out','#16a34a')}
+    ${kpi('Dispatched', os.filter(o=>o.currentStage>22).length, 'gate-out done (step 22)','#16a34a')}
     ${kpi('Awaiting You', mine.length, DEPTS[ME.dept].name,'#7c3aed')}
   </div>
 
@@ -729,13 +778,7 @@ function vDashboard(){
 
       <div class="card"><div class="card-h"><div><h3>Recent activity</h3><p class="sub">Across all departments</p></div></div>
         <div class="card-b" style="padding-top:4px">
-          ${DB.log.slice(0,7).map(l=>`
-            <div class="log">
-              <div class="av" style="background:${DEPTS[l.dept].color}">${initials(l.by)}</div>
-              <div class="lb"><b>${esc(l.by)}</b> <span class="muted">${actionWord(l.action)}</span>
-                <div class="muted" style="font-size:11.5px;margin-top:2px">${esc(l.so)} &middot; ${esc(stage(l.stage).name)}</div></div>
-              <div class="lt">${ago(l.at)}</div>
-            </div>`).join('')}
+          ${DB.log.slice(0,7).map(l=>logLine(l,true)).join('')}
         </div>
         <div class="card-b" style="border-top:1px solid var(--line-2);padding:11px 18px">
           <button class="btn ghost sm block" onclick="go('log')">Full activity log</button></div>
@@ -744,9 +787,78 @@ function vDashboard(){
   </div>
   <style>@media(max-width:1080px){.dash-grid{grid-template-columns:1fr !important}}</style>`;
 }
-function actionWord(a){
+
+/* ---------------- Department dashboard (every non-admin role) ---------------- */
+function vRoleDashboard(){
+  const d = ME.dept, D = DEPTS[d];
+  const mine = myQueue(), next = upcoming();
+  const late = mine.filter(isLate), held = mine.filter(o=>o.status==='hold'), back = mine.filter(isReturned);
+  const weekAgo = Date.now() - 7*DAY;
+  const doneWeek = DB.log.filter(l=>l.dept===d && l.action==='complete' && l.at>weekAgo).length;
+  const sentWeek = DB.log.filter(l=>l.dept===d && l.action==='sendback' && l.at>weekAgo).length;
+  const myStages = STAGES.filter(s=>s.dept===d);
+  const active = DB.orders.filter(o=>o.status!=='closed');
+  const feed = visibleLog().slice(0,7);
+
+  return `
+  <div class="page-head">
+    <div><h2>${esc(D.name)} — Dashboard</h2>
+      <p>Orders parked at your stages (step ${myStages.map(s=>s.id).join(', ')}) and what is heading your way.</p></div>
+    <div class="filters"><button class="btn ghost sm" onclick="go('flow')">⇄ Open live flow board</button></div>
+  </div>
+  <div class="kpis">
+    ${kpi('Awaiting You', mine.length, 'orders at your stages now', D.color)}
+    ${kpi('Delayed', late.length, late.length?'past stage SLA — act first':'everything within SLA','#dc2626')}
+    ${kpi('Sent Back To You', back.length, 'returned for rework','#c2410c')}
+    ${kpi('On Hold', held.length, 'held at your stages','#d97706')}
+    ${kpi('Coming To You', next.length, 'still upstream','#2563eb')}
+    ${kpi('Done This Week', doneWeek, sentWeek ? sentWeek+' sent back by you' : 'stages you completed','#16a34a')}
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 330px;gap:18px;align-items:start" class="dash-grid">
+    <div style="display:grid;gap:18px;min-width:0">
+      <div class="card">
+        <div class="card-h"><div><h3>Waiting on ${esc(D.name)}</h3>
+          <p class="sub">These orders cannot move until your department acts</p></div>
+          <button class="btn ghost sm" onclick="go('queue')">View queue</button></div>
+        ${orderRows(mine, true)}
+      </div>
+      <div class="card">
+        <div class="card-h"><div><h3>Coming to you — ${next.length}</h3>
+          <p class="sub">Upstream orders whose route still passes through your department</p></div></div>
+        ${orderRows(next.slice(0,7), true)}
+      </div>
+    </div>
+
+    <div style="display:grid;gap:18px">
+      <div class="card"><div class="card-h"><div><h3>Your stages</h3><p class="sub">Live orders standing at each step you own</p></div></div>
+        <div class="card-b" style="display:grid;gap:11px">
+        ${myStages.map(s=>{ const at = active.filter(o=>o.currentStage===s.id), lt = at.filter(isLate).length; return `
+          <div style="display:flex;justify-content:space-between;gap:10px;align-items:center">
+            <div><b style="font-size:12.5px">${s.id}. ${esc(s.name)}</b>
+              <div class="muted" style="font-size:11px">SLA ${s.sla}d${s.id>1?' · can send back to any earlier step':''}</div></div>
+            <div style="text-align:right"><b class="mono" style="font-size:17px">${at.length}</b>
+              ${lt?`<div style="font-size:10.5px;color:var(--bad);font-weight:650">${lt} late</div>`:''}</div>
+          </div>`; }).join('')}
+      </div></div>
+
+      <div class="card"><div class="card-h"><div><h3>Recent activity</h3><p class="sub">Involving ${esc(D.name)}</p></div></div>
+        <div class="card-b" style="padding-top:4px">
+          ${feed.length ? feed.map(l=>logLine(l,true)).join('') : '<div class="empty">No activity yet.</div>'}
+        </div>
+        <div class="card-b" style="border-top:1px solid var(--line-2);padding:11px 18px">
+          <button class="btn ghost sm block" onclick="go('log')">Full activity log</button></div>
+      </div>
+    </div>
+  </div>
+  <style>@media(max-width:1080px){.dash-grid{grid-template-columns:1fr !important}}</style>`;
+}
+
+function actionWord(h){
+  if(h.action==='sendback' || h.action==='reject')
+    return h.to ? `sent it back to step ${h.to} (${esc(stage(h.to).name)})` : 'rejected & sent back for rework';
   return {complete:'completed a stage', hold:'put an order on hold', resume:'released a hold',
-          reject:'rejected & sent back for rework', close:'closed the order'}[a] || a;
+          close:'closed the order'}[h.action] || esc(h.action);
 }
 
 /* ---------------- My queue ---------------- */
@@ -808,7 +920,7 @@ function vFlow(){
     <div class="filters"><button class="btn ghost sm" onclick="go('orders')">Open order list</button></div></div>
   <div class="legend">
     ${PHASES.map(p=>`<span><i style="background:${p.color}"></i>${esc(p.name)}</span>`).join('')}
-    <span class="muted">Badge = number of orders waiting at that node · click a node to see them</span>
+    <span class="muted">Badge = number of orders waiting at that node · click a node to see them${isAdmin()?'':' · dashed outline = your department’s steps'}</span>
   </div>
   ${PHASES.map(p=>`
     <div class="lane">
@@ -816,7 +928,7 @@ function vFlow(){
       <div class="lane-body">
         ${STAGES.filter(s=>s.phase===p.id).map(s=>{
           const n = at(s.id).length, late = at(s.id).filter(isLate).length;
-          return `<div class="node ${n?'active':''}" style="--nc:${late?'#dc2626':p.color}" onclick="nodeDrill(${s.id})">
+          return `<div class="node ${n?'active':''} ${!isAdmin()&&s.dept===ME.dept?'mine':''}" style="--nc:${late?'#dc2626':p.color}" onclick="nodeDrill(${s.id})">
             ${n?`<span class="badge-n ${late?'':'pulse'}">${n}</span>`:''}
             <div class="nn">STEP ${s.id}</div>
             <div class="nt">${esc(s.name)}</div>
@@ -864,14 +976,17 @@ function vDepts(){
 
 /* ---------------- Activity log ---------------- */
 function vLog(){
+  const list = visibleLog();
   return `
-  <div class="page-head"><div><h2>Activity Log</h2><p>Full audit trail — who moved which order, when, and what they wrote.</p></div></div>
+  <div class="page-head"><div><h2>Activity Log</h2><p>${isAdmin()
+    ? 'Full audit trail — who moved which order, when, and what they wrote.'
+    : 'Audit trail for '+esc(DEPTS[ME.dept].name)+' — your actions, plus anything done at or sent back to your stages.'}</p></div></div>
   <div class="card"><div class="card-b">
-    ${DB.log.length? DB.log.map(l=>`
+    ${list.length? list.map(l=>`
       <div class="log">
         <div class="av" style="background:${DEPTS[l.dept].color}">${initials(l.by)}</div>
         <div class="lb">
-          <b>${esc(l.by)}</b> <span class="muted">${actionWord(l.action)}</span>
+          <b>${esc(l.by)}</b> <span class="muted">${actionWord(l)}</span>
           <div style="font-size:12px;margin-top:2px">
             <a href="#" onclick="openOrder('${l.so}');return false">${esc(l.so)}</a>
             <span class="muted"> · Step ${l.stage} ${esc(stage(l.stage).name)} · ${esc(DEPTS[l.dept].name)}</span></div>
@@ -886,17 +1001,19 @@ function vLog(){
 function vUsers(){
   if(ME.dept!=='all') return `<div class="card"><div class="empty">You do not have access to this section.</div></div>`;
   return `
-  <div class="page-head"><div><h2>Users &amp; Roles</h2><p>Departments wired into the workflow. Sign-in is limited to the admin account in this demo build.</p></div></div>
+  <div class="page-head"><div><h2>Users &amp; Roles</h2><p>Departments wired into the workflow. Every demo account signs in with the password <b>${esc(DEMO_PASSWORD)}</b>.</p></div></div>
   <div class="card"><div class="table-wrap"><table>
-    <thead><tr><th>User</th><th>User ID</th><th>Sign-in password</th><th>Department</th><th>Stages they control</th></tr></thead>
+    <thead><tr><th>User</th><th>User ID</th><th>Password</th><th>Department</th><th>Stages they control</th><th>Pages they see</th></tr></thead>
     <tbody>${USERS.map(u=>`<tr style="cursor:default">
       <td><div style="display:flex;align-items:center;gap:10px">
         <div class="avatar" style="background:${DEPTS[u.dept].color};width:30px;height:30px;font-size:11px">${initials(u.name)}</div>
         <div><b>${esc(u.name)}</b><div class="muted" style="font-size:11.5px">${esc(u.title)}</div></div></div></td>
-      <td class="mono">${esc(u.u)}</td><td class="mono muted">${u.u==='admin' ? esc(u.p) : '&mdash;'}</td>
+      <td class="mono">${esc(u.u)}</td><td class="mono muted">${esc(u.p)}</td>
       <td>${deptChip(u.dept)}</td>
-      <td style="font-size:12px" class="muted">${u.dept==='all' ? 'All 24 steps (override + close)' :
+      <td style="font-size:12px" class="muted">${u.dept==='all' ? 'All 24 steps (override, send back, close)' :
         STAGES.filter(s=>s.dept===u.dept).map(s=>s.id).join(', ')}</td>
+      <td style="font-size:12px" class="muted">${(u.dept==='all'?ADMIN_VIEWS:ROLE_VIEWS).filter(v=>VIEW_NAMES[v]).map(v=>VIEW_NAMES[v]).join(', ')}${
+        u.dept==='all'?', Reset Demo Data':''}${VALUE_DEPTS.includes(u.dept)?' · sees ₹ value':''}</td>
     </tr>`).join('')}</tbody></table></div></div>`;
 }
 
@@ -904,9 +1021,11 @@ function vUsers(){
 function vDetail(){
   const o = DB.orders.find(x=>x.id===OPEN);
   if(!o) return `<div class="card"><div class="empty">Order not found.</div></div>`;
-  const cur = Math.min(o.currentStage, LAST), st = stage(cur);
-  const hist = i => o.history.filter(h=>h.stage===i);
-  const done = i => o.history.some(h=>h.stage===i && h.action==='complete');
+  const cur = Math.min(o.currentStage, LAST), st = stage(cur), closed = o.status==='closed';
+  // The route is linear, so every step before the current one is done. Steps after it
+  // that were completed before a send-back must be redone, so they are NOT shown as done.
+  const done = i => closed || i < o.currentStage;
+  const lastDone = i => [...o.history].reverse().find(h=>h.stage===i && h.action==='complete');
 
   const phaseBar = PHASES.map(p=>{
     const ss = STAGES.filter(s=>s.phase===p.id), d = ss.filter(s=>done(s.id)).length;
@@ -917,16 +1036,18 @@ function vDetail(){
   }).join('');
 
   const timeline = STAGES.map(s=>{
-    const rows = hist(s.id), last = rows[rows.length-1];
-    const isDone = done(s.id), isCur = s.id===cur && o.status!=='closed';
-    const rejected = rows.some(h=>h.action==='reject');
-    const cls = isDone ? 'done' : isCur ? (o.status==='hold'?'cur hold':'cur') : rejected ? 'rej' : 'pend';
+    const isDone = done(s.id), isCur = s.id===cur && !closed, prev = lastDone(s.id);
+    const redo = !isDone && !isCur && !!prev;   // was completed, then the order was sent back past it
+    const cls = isDone ? 'done' : isCur ? (o.status==='hold'?'cur hold':'cur') : redo ? 'redo' : 'pend';
     const mark = isDone ? '✓' : isCur ? '●' : s.id;
-    const meta = isDone ? `${esc(last.by)} · ${fmtDT(last.at)}`
+    const meta = isDone ? (prev ? `${esc(prev.by)} · ${fmtDT(prev.at)}` : 'Completed')
       : isCur ? `Waiting ${daysAt(o).toFixed(1)} of ${s.sla} day SLA${isLate(o)?' — <b style="color:var(--bad)">overdue</b>':''}`
+      : redo ? `Previously completed by ${esc(prev.by)} · <b style="color:var(--warn)">must be redone after send-back</b>`
       : 'Pending';
-    const notes = rows.filter(h=>h.note).map(h=>`<div class="tl-note">
-        <b>${esc(h.by)}</b> · ${actionWord(h.action)} · ${fmtDT(h.at)}<br>${esc(h.note)}</div>`).join('');
+    // remarks written at this step, plus send-backs that landed on this step
+    const notes = o.history.filter(h=>(h.stage===s.id && h.note) || h.to===s.id).map(h=> h.to===s.id
+      ? `<div class="tl-note back"><b>↩ Returned here from step ${h.stage}</b> by ${esc(h.by)} · ${fmtDT(h.at)}<br>${esc(h.note)}</div>`
+      : `<div class="tl-note ${h.to?'back':''}"><b>${esc(h.by)}</b> · ${actionWord(h)} · ${fmtDT(h.at)}<br>${esc(h.note)}</div>`).join('');
     return `<div class="tl ${cls}">
       <div class="tl-node">${mark}</div>
       <div class="tl-body">
@@ -944,7 +1065,6 @@ function vDetail(){
     panel = `<div class="locked" style="background:var(--ok-bg);border-color:#bbf7d0;color:#166534">
       <b>Order closed</b><br>Delivered and invoiced. Nothing further pending.</div>`;
   } else if(canAct(o)){
-    const rw = st.reworkTo;
     panel = `
       <div class="act-now">
         <div class="k">Awaiting your action</div>
@@ -956,8 +1076,9 @@ function vDetail(){
           ? `<button class="btn warn" onclick="act('resume','${o.id}')">↥ Release hold &amp; resume</button>`
           : `<button class="btn ok" onclick="act('complete','${o.id}')">✓ Mark complete &amp; forward${cur<LAST?` to ${esc(DEPTS[stage(cur+1).dept].name)}`:''}</button>
              <button class="btn ghost" onclick="act('hold','${o.id}')">⏸ Put on hold</button>`}
-        ${rw?`<button class="btn bad" onclick="act('reject','${o.id}')">✕ Reject — send back to step ${rw}</button>`:''}
+        ${cur>1?`<button class="btn bad" onclick="act('sendback','${o.id}')">↩ Send back to an earlier step</button>`:''}
       </div>
+      ${isReturned(o)?`<div class="tl-note back" style="margin-top:12px"><b>Sent back to you from step ${lastEv(o).stage}</b> by ${esc(lastEv(o).by)}<br>${esc(lastEv(o).note)}</div>`:''}
       <p class="muted" style="font-size:11.5px;margin:12px 0 0">Signed in as <b>${esc(ME.name)}</b> (${esc(DEPTS[ME.dept].name)}). Your update is stamped with your name and time.</p>`;
   } else {
     panel = `<div class="locked">
@@ -990,7 +1111,8 @@ function vDetail(){
               <div class="bar" style="flex:1;height:9px"><i style="width:${o.status==='closed'?100:pct(o)}%;background:${phaseColor(st.phase)}"></i></div>
               <b class="mono" style="font-size:16px">${o.status==='closed'?100:pct(o)}%</b>
             </div>
-            <div class="muted" style="font-size:11.5px;margin-top:5px">Step ${cur} of ${LAST} · ${o.history.filter(h=>h.action==='complete').length} stages signed off</div>
+            <div class="muted" style="font-size:11.5px;margin-top:5px">Step ${cur} of ${LAST} · ${closed?LAST:cur-1} stages signed off${
+              o.history.some(h=>h.action==='sendback'||h.action==='reject') ? ` · ${o.history.filter(h=>h.action==='sendback'||h.action==='reject').length} send-back(s)` : ''}</div>
           </div>
         </div>
         <div class="phasebar">${phaseBar}</div>
@@ -1000,7 +1122,7 @@ function vDetail(){
           ${fact('SO Type', esc(o.type))}
           ${fact('Quantity', o.qty+' '+o.uom)}
           ${fact('HSN Code', esc(o.hsn))}
-          ${fact('Order Value', inr(o.value))}
+          ${fact('Order Value', canSeeValue() ? inr(o.value) : '<span class="muted" style="font-weight:500">Restricted</span>')}
           ${fact('Priority', esc(o.priority))}
           ${fact('Time at stage', o.status==='closed'?'—':daysAt(o).toFixed(1)+' days')}
         </div>
@@ -1015,11 +1137,7 @@ function vDetail(){
     <div style="display:grid;gap:18px">
       <div class="card"><div class="card-h"><h3>Update this order</h3></div><div class="card-b">${panel}</div></div>
       <div class="card"><div class="card-h"><h3>Order history</h3></div><div class="card-b" style="padding-top:4px">
-        ${[...o.history].reverse().slice(0,10).map(h=>`
-          <div class="log"><div class="av" style="background:${DEPTS[h.dept].color}">${initials(h.by)}</div>
-            <div class="lb"><b>${esc(h.by)}</b> <span class="muted">${actionWord(h.action)}</span>
-              <div class="muted" style="font-size:11.5px;margin-top:2px">Step ${h.stage} · ${esc(stage(h.stage).name)}</div></div>
-            <div class="lt">${ago(h.at)}</div></div>`).join('') || '<div class="empty">No updates yet.</div>'}
+        ${[...o.history].reverse().slice(0,10).map(h=>logLine(h,false)).join('') || '<div class="empty">No updates yet.</div>'}
       </div></div>
     </div>
   </div>`;
@@ -1035,37 +1153,60 @@ const ACT_META = {
             sub:'The order stays at this stage and is flagged as blocked.', need:true},
   resume:  {title:'Release hold',        cta:'Resume order',       cls:'',
             sub:'Work resumes at the current stage.'},
-  reject:  {title:'Reject & send back',  cta:'Reject for rework',  cls:'bad',
-            sub:'The order returns to an earlier step for rework.', need:true}
+  sendback:{title:'Send back to an earlier step', cta:'Send back', cls:'bad',
+            sub:'The order returns to the chosen step; that department redoes the work from there.', need:true}
 };
 function act(kind, id){
   const o = DB.orders.find(x=>x.id===id), m = ACT_META[kind], st = stage(o.currentStage);
-  const target = kind==='reject' ? stage(st.reworkTo) : (kind==='complete' && o.currentStage<LAST ? stage(o.currentStage+1) : null);
+  if(!o || !canAct(o)) return;
+  const target = kind==='complete' && o.currentStage<LAST ? stage(o.currentStage+1) : null;
+  let box;
+  if(kind==='sendback'){
+    const def = st.reworkTo || st.id-1;
+    box = `<label class="field"><span>Send back to <b style="color:var(--bad)">*</b></span>
+      <select class="input" id="actTo" onchange="sbHint()">
+        ${STAGES.filter(s=>s.id<st.id).reverse().map(s=>`<option value="${s.id}" ${s.id===def?'selected':''}>Step ${s.id} — ${esc(s.name)} (${esc(DEPTS[s.dept].name)})</option>`).join('')}
+      </select></label>
+      <div class="act-now" style="margin-bottom:14px"><div class="k">Returns to</div>
+        <div class="v" id="sbTarget"></div><div class="d" id="sbDesc"></div></div>`;
+  } else {
+    box = `<div class="act-now" style="margin-bottom:14px">
+      <div class="k">${kind==='complete'?'Next owner':'Stays with'}</div>
+      <div class="v">${target ? esc(target.id+'. '+target.name) : (kind==='complete'?'Order closes here':esc(st.name))}</div>
+      <div class="d">${target ? esc(DEPTS[target.dept].name) : esc(DEPTS[st.dept].name)} · ${esc(m.sub)}</div></div>`;
+  }
   $('#modalHost').innerHTML = `
     <div class="overlay" onclick="if(event.target===this)closeModal()">
       <div class="modal">
         <h3>${m.title}</h3>
         <p class="sub">${esc(o.so)} · Step ${st.id} — ${esc(st.name)}</p>
-        <div class="act-now" style="margin-bottom:14px">
-          <div class="k">${kind==='reject'?'Returns to':kind==='complete'?'Next owner':'Stays with'}</div>
-          <div class="v">${target ? esc(target.id+'. '+target.name) : (kind==='complete'?'Order closes here':esc(st.name))}</div>
-          <div class="d">${target ? esc(DEPTS[target.dept].name) : esc(DEPTS[st.dept].name)} · ${esc(m.sub)}</div>
-        </div>
-        <label class="field"><span>Remarks ${m.need?'<b style="color:var(--bad)">*</b>':'<span class="muted">(optional)</span>'}</span>
-          <textarea class="input" id="actNote" placeholder="${kind==='reject'?'What failed, and what needs redoing…':'Inspection result, document reference, batch no…'}"></textarea></label>
+        ${box}
+        <label class="field"><span>${kind==='sendback'?'Reason':'Remarks'} ${m.need?'<b style="color:var(--bad)">*</b>':'<span class="muted">(optional)</span>'}</span>
+          <textarea class="input" id="actNote" placeholder="${kind==='sendback'?'What is wrong, and what needs redoing…':'Inspection result, document reference, batch no…'}"></textarea></label>
         <div style="display:flex;gap:8px;justify-content:flex-end">
           <button class="btn ghost" onclick="closeModal()">Cancel</button>
           <button class="btn ${m.cls}" onclick="commit('${kind}','${id}')">${m.cta}</button>
         </div>
       </div></div>`;
+  if(kind==='sendback') sbHint();
   setTimeout(()=>{const n=$('#actNote'); if(n) n.focus();},30);
+}
+function sbHint(){
+  const s = stage(+$('#actTo').value), skipped = OPEN ? (DB.orders.find(x=>x.id===OPEN).currentStage - s.id - 1) : 0;
+  $('#sbTarget').textContent = s.id+'. '+s.name;
+  $('#sbDesc').textContent = DEPTS[s.dept].name + ' · ' + ACT_META.sendback.sub +
+    (skipped>0 ? ` The ${skipped} step${skipped>1?'s':''} in between will have to be completed again.` : '');
 }
 function closeModal(){ $('#modalHost').innerHTML=''; }
 
 function commit(kind, id){
   const o = DB.orders.find(x=>x.id===id), note = ($('#actNote').value||'').trim(), from = o.currentStage;
-  if(ACT_META[kind].need && !note){ toast('Please add a remark — it goes on the audit trail','bad'); return; }
+  if(!canAct(o)){ toast('You cannot update this stage','bad'); closeModal(); return; }
+  const to = kind==='sendback' ? +$('#actTo').value : null;
+  if(kind==='sendback' && !(to>=1 && to<from)){ toast('Choose an earlier step to send the order back to','bad'); return; }
+  if(ACT_META[kind].need && !note){ toast(kind==='sendback' ? 'Please give a reason — it goes on the audit trail' : 'Please add a remark — it goes on the audit trail','bad'); return; }
   const entry = {stage:from, action:kind, at:Date.now(), by:ME.name, dept:ME.dept, note};
+  if(kind==='sendback') entry.to = to;
   o.history.push(entry); DB.log.unshift({...entry, so:o.so}); DB.log = DB.log.slice(0,200);
 
   if(kind==='complete'){
@@ -1075,8 +1216,8 @@ function commit(kind, id){
            toast(`${o.so} forwarded to ${DEPTS[stage(o.currentStage).dept].name}`,'ok'); }
   } else if(kind==='hold'){ o.status='hold'; toast(o.so+' put on hold'); }
   else if(kind==='resume'){ o.status='active'; o.stageSince=Date.now(); toast(o.so+' resumed','ok'); }
-  else if(kind==='reject'){ o.currentStage = stage(from).reworkTo; o.status='active'; o.stageSince=Date.now();
-    toast(`${o.so} sent back to step ${o.currentStage} for rework`,'bad'); }
+  else if(kind==='sendback'){ o.currentStage = to; o.status='active'; o.stageSince=Date.now();
+    toast(`${o.so} sent back to step ${to} — ${DEPTS[stage(to).dept].name}`,'bad'); }
 
   save(); closeModal(); render();
 }
