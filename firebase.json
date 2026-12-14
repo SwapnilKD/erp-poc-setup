@@ -1,27 +1,44 @@
 {
-  "hosting": {
-    "site": "erp-poc-system-setup",
-    "public": "public",
-    "ignore": [
-      "**/.*",
-      "**/node_modules/**"
-    ],
-    "rewrites": [
-      {
-        "source": "**",
-        "destination": "/index.html"
-      }
-    ],
-    "headers": [
-      {
-        "source": "**",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "no-cache, max-age=0"
-          }
-        ]
-      }
-    ]
-  }
+  "hosting": [
+    {
+      "site": "erp-poc-system-setup",
+      "public": "public",
+      "ignore": [
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ],
+      "headers": [
+        {
+          "source": "**",
+          "headers": [
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, max-age=0"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "site": "erp-poc-6ea61",
+      "public": "public",
+      "ignore": [
+        "**/.*",
+        "**/node_modules/**"
+      ],
+      "redirects": [
+        {
+          "regex": "^/(.*)$",
+          "destination": "https://erp-poc-system-setup.web.app/:1",
+          "type": 301
+        }
+      ]
+    }
+  ]
 }
