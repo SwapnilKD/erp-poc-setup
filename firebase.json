@@ -1,5 +1,6 @@
 {
   "hosting": {
+    "site": "erp-poc-system-setup",
     "public": "public",
     "ignore": [
       "**/.*",
